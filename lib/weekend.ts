@@ -14,6 +14,7 @@ export type Day = {
   venue: string
   theme: string
   image: { src: string; alt: string }
+  image2?: { src: string; alt: string }
   slots: Slot[]
 }
 
@@ -242,7 +243,7 @@ export const days: Day[] = [
     date: 'April 23',
     venue: 'Meadow Club → Mayacama',
     theme: 'Opening day',
-    image: { src: '/images/day-friday.png', alt: 'Shingled clubhouse veranda overlooking the first tee at Meadow Club' },
+    image: { src: '/images/day-friday.jpg', alt: 'The shingled Meadow Club clubhouse and putting green' },
     slots: [
       {
         time: 'Morning',
@@ -258,7 +259,7 @@ export const days: Day[] = [
       { time: 'Afternoon', title: 'Head to Mayacama', detail: 'Drive north to Sonoma County and check in.' },
       {
         time: 'Evening',
-        title: 'Wine Cave Dinner',
+        title: 'Dining Room Dinner',
         clock: '7:00 PM',
         detail: 'Opening toast and a look ahead to Saturday.',
       },
@@ -270,7 +271,8 @@ export const days: Day[] = [
     date: 'April 24',
     venue: 'Mayacama',
     theme: 'Moving day',
-    image: { src: '/images/day-saturday.png', alt: 'Mayacama fairway winding through oaks and vineyards' },
+    image: { src: '/images/day-saturday.jpg', alt: 'Bunkers and a green on a Mayacama fairway under a blue sky' },
+    image2: { src: '/images/wine-cave.jpg', alt: 'The Mayacama wine cave entrance lit at dusk, set for dinner' },
     slots: [
       {
         time: 'Morning',
@@ -295,7 +297,7 @@ export const days: Day[] = [
       },
       {
         time: 'Evening',
-        title: 'Dining Room Dinner',
+        title: 'Wine Cave Dinner',
         clock: '7:00 PM',
         detail: 'Standings update heading into Sunday.',
       },
@@ -307,7 +309,8 @@ export const days: Day[] = [
     date: 'April 25',
     venue: 'Mayacama',
     theme: 'Final day',
-    image: { src: '/images/day-sunday.png', alt: 'Silver trophy on the final green at Mayacama' },
+    image: { src: '/images/day-sunday.jpg', alt: 'A tree-lined Mayacama fairway running down to the green' },
+    image2: { src: '/images/sunset-terrace.jpg', alt: 'The Sunset Terrace at Mayacama, set for lunch above the hills' },
     slots: [
       {
         time: 'Morning',
