@@ -13,6 +13,14 @@ export function Itinerary() {
           >
             Three days, front to back
           </h2>
+          <p className="flex flex-wrap gap-x-6 gap-y-2 font-display text-sm font-semibold uppercase tracking-widest">
+            <a href="/print/itinerary" className="text-accent underline underline-offset-4">
+              Printable itinerary (PDF)
+            </a>
+            <a href="/print/players" className="text-accent underline underline-offset-4">
+              Printable players sheet (PDF)
+            </a>
+          </p>
         </div>
 
         <ol className="flex flex-col gap-8">

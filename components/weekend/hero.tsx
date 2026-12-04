@@ -31,6 +31,7 @@ export function Hero() {
             ['#format', 'Format'],
             ['#itinerary', 'Itinerary'],
             ['#venues', 'Venues'],
+            ['/print/itinerary', 'Printables'],
           ].map(([href, label]) => (
             <li key={href}>
               <a href={href} className="opacity-80 transition-opacity hover:opacity-100">
