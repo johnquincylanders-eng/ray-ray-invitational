@@ -1,0 +1,120 @@
+import Image from 'next/image'
+import { Countdown } from './countdown'
+import { EVENT_NAME, pointsToWin, teams, totalPoints, type Team } from '@/lib/weekend'
+
+function formatPoints(value: number) {
+  return Number.isInteger(value) ? `${value}` : `${Math.floor(value)}½`
+}
+
+export function Hero() {
+  return (
+    <header className="relative isolate overflow-hidden bg-primary text-primary-foreground">
+      <Image
+        src="/images/hero-meadow-club.png"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/70 via-primary/80 to-primary" aria-hidden="true" />
+
+      <nav
+        aria-label="Sections"
+        className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 font-display text-sm font-semibold uppercase tracking-widest"
+      >
+        <span>{EVENT_NAME}</span>
+        <ul className="hidden gap-8 md:flex">
+          {[
+            ['#teams', 'Teams'],
+            ['/players', 'Players'],
+            ['#format', 'Format'],
+            ['#itinerary', 'Itinerary'],
+            ['#venues', 'Venues'],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a href={href} className="opacity-80 transition-opacity hover:opacity-100">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <span className="tabular-nums">2027</span>
+      </nav>
+
+      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 pt-12 pb-20 md:pt-24 md:pb-28">
+        <div className="rise flex flex-col gap-6">
+          <p className="font-display text-base font-semibold uppercase tracking-[0.3em] text-primary-foreground/80">
+            A 40th birthday golf weekend
+          </p>
+          <h1 className="font-display text-6xl leading-none font-bold uppercase text-balance sm:text-8xl md:text-9xl">
+            The Ray Ray Invitational
+          </h1>
+          <p className="max-w-xl text-lg leading-relaxed text-pretty text-primary-foreground/90">
+            Eight players. Two teams. Three days of match play from Marin to Sonoma — Meadow Club
+            on Friday, Mayacama through Sunday. April 23–25, 2027.
+          </p>
+        </div>
+
+        <Scoreboard />
+      </div>
+    </header>
+  )
+}
+
+function Scoreboard() {
+  const [home, away] = teams
+  return (
+    <section
+      aria-label="Scoreboard"
+      className="rise overflow-hidden rounded-lg border border-primary-foreground/20 bg-card text-card-foreground shadow-2xl"
+      style={{ animationDelay: '150ms' }}
+    >
+      <div className="grid grid-cols-[1fr_auto_1fr] items-stretch">
+        <TeamPanel team={home} />
+        <div className="flex flex-col items-center justify-center gap-1 border-x border-border px-3 py-6 sm:px-10">
+          <span className="font-display text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            Points
+          </span>
+          <span className="font-display text-sm font-semibold uppercase tracking-widest">vs</span>
+        </div>
+        <TeamPanel team={away} />
+      </div>
+
+      <dl className="grid grid-cols-3 border-t border-border bg-muted font-display uppercase">
+        <div className="flex flex-col gap-1 px-4 py-4 sm:px-6">
+          <dt className="text-xs font-semibold tracking-widest text-muted-foreground">Points on offer</dt>
+          <dd className="text-3xl font-bold tabular-nums">{totalPoints}</dd>
+        </div>
+        <div className="flex flex-col gap-1 border-x border-border px-4 py-4 sm:px-6">
+          <dt className="text-xs font-semibold tracking-widest text-muted-foreground">To win the trophy</dt>
+          <dd className="text-3xl font-bold tabular-nums text-accent">{formatPoints(pointsToWin)}</dd>
+        </div>
+        <div className="flex flex-col gap-1 px-4 py-4 sm:px-6">
+          <dt className="text-xs font-semibold tracking-widest text-muted-foreground">Days to first tee</dt>
+          <dd className="text-3xl font-bold">
+            <Countdown />
+          </dd>
+        </div>
+      </dl>
+    </section>
+  )
+}
+
+function TeamPanel({ team }: { team: Team }) {
+  const bar = team.tone === 'accent' ? 'bg-accent' : 'bg-primary'
+  const text = team.tone === 'accent' ? 'text-accent' : 'text-primary'
+  const captain = team.players.find((p) => p.captain)
+  return (
+    <div className="flex flex-col">
+      <div className={`h-2 ${bar}`} aria-hidden="true" />
+      <div className="flex flex-col items-center gap-2 px-3 py-6 text-center sm:py-8">
+        <span className={`font-display text-base font-bold uppercase leading-tight tracking-wider text-balance sm:text-2xl ${text}`}>
+          {team.name}
+        </span>
+        <span className="font-display text-6xl font-bold tabular-nums sm:text-8xl">0</span>
+        {captain && <span className="text-sm text-muted-foreground">Captain {captain.name}</span>}
+      </div>
+    </div>
+  )
+}
