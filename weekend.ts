@@ -3,7 +3,8 @@ export type Slot = {
   title: string
   detail: string
   clock?: string
-  matches?: { tee: string; legends: string; elite: string }[]
+  matches?: { tee: string; legends: string; elite: string; legendsIds: string[]; eliteIds: string[] }[]
+  image?: { src: string; alt: string; position?: string }
   points?: number
 }
 
@@ -13,7 +14,7 @@ export type Day = {
   date: string
   venue: string
   theme: string
-  image: { src: string; alt: string }
+  image: { src: string; alt: string; position?: string }
   slots: Slot[]
 }
 
@@ -33,6 +34,7 @@ export type Team = {
   id: 'legends' | 'elite'
   name: string
   tone: 'accent' | 'primary'
+  logos: { src: string; alt: string }[]
   players: Player[]
 }
 
@@ -43,6 +45,7 @@ export const teams: Team[] = [
     id: 'legends',
     name: 'Meadow Club Legends',
     tone: 'primary',
+    logos: [{ src: '/images/logos/meadow-club.png', alt: 'Meadow Club logo' }],
     players: [
       { slug: 'john-landers', name: 'John Landers', handicap: 0.3, captain: true, nickname: 'Ray Ray', note: 'Birthday boy', photo: '/images/players/john-landers.jpg', photoFocus: '45% 30%', bullets: [] },
       {
@@ -78,6 +81,11 @@ export const teams: Team[] = [
     id: 'elite',
     name: 'East Coast Elite',
     tone: 'accent',
+    logos: [
+      { src: '/images/logos/lehigh.png', alt: 'Lehigh logo' },
+      { src: '/images/logos/bucknell.png', alt: 'Bucknell logo' },
+      { src: '/images/logos/middlebury.png', alt: 'Middlebury logo' },
+    ],
     players: [
       {
         slug: 'johnny-boynton',
@@ -242,15 +250,15 @@ export const days: Day[] = [
     date: 'April 23',
     venue: 'Meadow Club → Mayacama',
     theme: 'Opening day',
-    image: { src: '/images/day-friday.png', alt: 'Shingled clubhouse veranda overlooking the first tee at Meadow Club' },
+    image: { src: '/images/day-friday.jpg', alt: 'The shingled Meadow Club clubhouse and putting green', position: '50% 88%' },
     slots: [
       {
         time: 'Morning',
         title: 'Meadow Club Fourball',
         detail: 'Two matches. Best ball of each pair counts on every hole.',
         matches: [
-          { tee: '9:00 AM', legends: 'Benny & Dylan', elite: 'Johnny & K Ros' },
-          { tee: '9:10 AM', legends: 'John & Phil', elite: 'Shane & Balshi' },
+          { tee: '9:00 AM', legends: 'Benny & Dylan', elite: 'Johnny & K Ros', legendsIds: ['ben-green', 'dylan-green'], eliteIds: ['johnny-boynton', 'kyle-roslyn'] },
+          { tee: '9:10 AM', legends: 'John & Phil', elite: 'Shane & Balshi', legendsIds: ['john-landers', 'phil-heyneker'], eliteIds: ['shane-gilroy', 'andrew-balshi'] },
         ],
         points: 2,
       },
@@ -258,7 +266,7 @@ export const days: Day[] = [
       { time: 'Afternoon', title: 'Head to Mayacama', detail: 'Drive north to Sonoma County and check in.' },
       {
         time: 'Evening',
-        title: 'Wine Cave Dinner',
+        title: 'Dining Room Dinner',
         clock: '7:00 PM',
         detail: 'Opening toast and a look ahead to Saturday.',
       },
@@ -270,15 +278,15 @@ export const days: Day[] = [
     date: 'April 24',
     venue: 'Mayacama',
     theme: 'Moving day',
-    image: { src: '/images/day-saturday.png', alt: 'Mayacama fairway winding through oaks and vineyards' },
+    image: { src: '/images/day-saturday.jpg', alt: 'A Mayacama fairway and pond in the valley under a blue sky', position: '50% 60%' },
     slots: [
       {
         time: 'Morning',
         title: 'Fourball',
         detail: 'Two matches. Same format, new pairings.',
         matches: [
-          { tee: '8:00 AM', legends: 'DG & John', elite: 'Shane & K Ros' },
-          { tee: '8:10 AM', legends: 'Phil & Benny', elite: 'Balshi & Johnny' },
+          { tee: '8:00 AM', legends: 'DG & John', elite: 'Shane & K Ros', legendsIds: ['dylan-green', 'john-landers'], eliteIds: ['shane-gilroy', 'kyle-roslyn'] },
+          { tee: '8:10 AM', legends: 'Phil & Benny', elite: 'Balshi & Johnny', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['andrew-balshi', 'johnny-boynton'] },
         ],
         points: 2,
       },
@@ -288,16 +296,17 @@ export const days: Day[] = [
         title: '2-Man Scramble',
         detail: 'Two matches. Both hit, pick the best, play from there.',
         matches: [
-          { tee: '1:30 PM', legends: 'Benny & John', elite: 'Balshi & K Ros' },
-          { tee: '1:40 PM', legends: 'Phil & DG', elite: 'Johnny & Shane' },
+          { tee: '1:30 PM', legends: 'Benny & John', elite: 'Balshi & K Ros', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['andrew-balshi', 'kyle-roslyn'] },
+          { tee: '1:40 PM', legends: 'Phil & DG', elite: 'Johnny & Shane', legendsIds: ['phil-heyneker', 'dylan-green'], eliteIds: ['johnny-boynton', 'shane-gilroy'] },
         ],
         points: 2,
       },
       {
         time: 'Evening',
-        title: 'Dining Room Dinner',
+        title: 'Wine Cave Dinner',
         clock: '7:00 PM',
         detail: 'Standings update heading into Sunday.',
+        image: { src: '/images/wine-cave.jpg', alt: 'The Mayacama wine cave entrance lit at dusk, set for dinner', position: '50% 62%' },
       },
     ],
   },
@@ -307,7 +316,7 @@ export const days: Day[] = [
     date: 'April 25',
     venue: 'Mayacama',
     theme: 'Final day',
-    image: { src: '/images/day-sunday.png', alt: 'Silver trophy on the final green at Mayacama' },
+    image: { src: '/images/day-sunday.jpg', alt: 'A tree-lined Mayacama fairway running down to the green' },
     slots: [
       {
         time: 'Morning',
@@ -320,6 +329,7 @@ export const days: Day[] = [
         time: 'Midday',
         title: 'Rotunda Lunch',
         detail: 'Lunch and the closing ceremony.',
+        image: { src: '/images/sunset-terrace.jpg', alt: 'The Sunset Terrace at Mayacama, set for lunch above the hills', position: '50% 55%' },
       },
       {
         time: 'Afternoon',

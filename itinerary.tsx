@@ -1,10 +1,12 @@
 import Image from 'next/image'
-import { days, type Day } from '@/lib/weekend'
+import { days, teams, type Day, type Slot } from '@/lib/weekend'
+
+const lookup = Object.fromEntries(teams.flatMap((t) => t.players.map((p) => [p.slug, { player: p, team: t }])))
 
 export function Itinerary() {
   return (
     <section id="itinerary" aria-labelledby="itinerary-heading" className="border-y border-border bg-secondary">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-20 md:py-28">
+      <div className="mx-auto flex max-w-5xl flex-col gap-12 px-6 py-20 md:py-28">
         <div className="flex flex-col gap-4">
           <p className="font-display text-sm font-semibold uppercase tracking-[0.3em] text-accent">Itinerary</p>
           <h2
@@ -23,7 +25,7 @@ export function Itinerary() {
           </p>
         </div>
 
-        <ol className="flex flex-col gap-8">
+        <ol className="flex flex-col gap-10">
           {days.map((day, i) => (
             <DayCard key={day.id} day={day} round={i + 1} />
           ))}
@@ -35,62 +37,127 @@ export function Itinerary() {
 
 function DayCard({ day, round }: { day: Day; round: number }) {
   return (
-    <li className="overflow-hidden rounded-lg border border-border bg-card">
-      <div className="relative isolate flex min-h-56 flex-col justify-end gap-2 px-6 py-5 text-primary-foreground sm:min-h-72 sm:flex-row sm:items-end sm:justify-between">
+    <li className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
+      <div className="relative isolate flex min-h-64 flex-col justify-end gap-2 px-6 py-5 text-primary-foreground sm:min-h-80 sm:flex-row sm:items-end sm:justify-between">
         <Image
           src={day.image.src}
           alt={day.image.alt}
           fill
-          sizes="(min-width: 1152px) 1152px, 100vw"
+          sizes="(min-width: 1024px) 1024px, 100vw"
           className="-z-20 object-cover"
+          style={{ objectPosition: day.image.position }}
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/40 to-transparent" aria-hidden="true" />
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-primary/90 via-primary/10 to-transparent"
+          aria-hidden="true"
+        />
         <div className="flex items-baseline gap-4">
-          <h3 className="font-display text-4xl font-bold uppercase leading-none">{day.weekday}</h3>
-          <span className="font-display text-xl font-semibold uppercase tracking-wide text-primary-foreground/75">
+          <h3 className="font-display text-4xl font-bold uppercase leading-none drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)]">
+            {day.weekday}
+          </h3>
+          <span className="font-display text-xl font-semibold uppercase tracking-wide text-primary-foreground/90">
             {day.date}
           </span>
         </div>
-        <p className="font-display text-sm font-semibold uppercase tracking-widest text-primary-foreground/75">
+        <p className="font-display text-sm font-semibold uppercase tracking-widest text-primary-foreground/90">
           Round {round} · {day.venue}
         </p>
       </div>
 
-      <div className={`grid sm:grid-cols-2 ${day.slots.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+      <ol className="relative mx-6 my-8 border-l-2 border-border sm:mx-10 sm:my-10">
         {day.slots.map((slot) => (
-          <article
-            key={slot.time}
-            className="flex flex-col gap-3 border-t border-border p-6 sm:border-l sm:first:border-l-0 lg:border-t-0"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-display text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-                {slot.clock ? `${slot.time} · ${slot.clock}` : slot.time}
-              </span>
-              {slot.points ? (
-                <span className="rounded-sm bg-accent px-2 py-0.5 font-display text-xs font-bold uppercase tracking-wider text-accent-foreground">
-                  {slot.points} pts
-                </span>
-              ) : null}
-            </div>
-            <h4 className="font-display text-2xl font-bold uppercase leading-tight">{slot.title}</h4>
-            <p className="leading-relaxed text-muted-foreground">{slot.detail}</p>
-            {slot.matches && (
-              <ul className="mt-1 flex flex-col gap-3 border-t border-border pt-3">
-                {slot.matches.map((m) => (
-                  <li key={m.tee} className="flex flex-col gap-0.5">
-                    <span className="font-display text-xs font-semibold uppercase tracking-widest text-accent">
-                      {m.tee}
-                    </span>
-                    <span className="font-semibold text-primary">{m.legends}</span>
-                    <span className="text-xs uppercase tracking-widest text-muted-foreground">vs</span>
-                    <span className="font-semibold text-accent">{m.elite}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </article>
+          <SlotItem key={slot.time} slot={slot} />
         ))}
-      </div>
+      </ol>
     </li>
+  )
+}
+
+function SlotItem({ slot }: { slot: Slot }) {
+  return (
+    <li className="relative flex flex-col gap-3 pb-10 pl-8 last:pb-0 sm:pl-10">
+      <span
+        className="absolute top-1.5 -left-[9px] size-4 rounded-full border-4 border-card bg-accent"
+        aria-hidden="true"
+      />
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="font-display text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+          {slot.time}
+          {slot.clock ? ` · ${slot.clock}` : ''}
+        </span>
+        {slot.points ? (
+          <span className="rounded-sm bg-accent px-2 py-0.5 font-display text-xs font-bold uppercase tracking-wider text-accent-foreground">
+            {slot.points} pts
+          </span>
+        ) : null}
+      </div>
+      <h4 className="font-display text-3xl font-bold uppercase leading-tight">{slot.title}</h4>
+      <p className="max-w-2xl leading-relaxed text-muted-foreground">{slot.detail}</p>
+
+      {slot.matches && (
+        <ul className="mt-2 grid gap-4 lg:grid-cols-2">
+          {slot.matches.map((m) => (
+            <li key={m.tee} className="rounded-md border border-border bg-background p-4">
+              <p className="mb-3 font-display text-xs font-semibold uppercase tracking-widest text-accent">
+                Tee time · {m.tee}
+              </p>
+              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                <Side ids={m.legendsIds} label={m.legends} />
+                <span className="font-display text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+                  vs
+                </span>
+                <Side ids={m.eliteIds} label={m.elite} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {slot.image && (
+        <div className="relative mt-2 aspect-[16/9] max-w-2xl overflow-hidden rounded-md border border-border">
+          <Image
+            src={slot.image.src}
+            alt={slot.image.alt}
+            fill
+            sizes="(min-width: 768px) 672px, 100vw"
+            className="object-cover"
+            style={{ objectPosition: slot.image.position }}
+          />
+        </div>
+      )}
+    </li>
+  )
+}
+
+function Side({ ids, label }: { ids: string[]; label: string }) {
+  const tone = lookup[ids[0]].team.tone
+  const ring = tone === 'accent' ? 'ring-accent' : 'ring-primary'
+  const text = tone === 'accent' ? 'text-accent' : 'text-primary'
+  return (
+    <div className="flex flex-col items-center gap-2 text-center">
+      <div className="flex -space-x-3">
+        {ids.map((id) => {
+          const { player } = lookup[id]
+          return (
+            <span
+              key={id}
+              className={`relative size-14 overflow-hidden rounded-full bg-muted ring-2 ${ring} sm:size-16`}
+            >
+              {player.photo && (
+                <Image
+                  src={player.photo}
+                  alt={player.name}
+                  fill
+                  sizes="64px"
+                  className="object-cover"
+                  style={{ objectPosition: player.photoFocus }}
+                />
+              )}
+            </span>
+          )
+        })}
+      </div>
+      <span className={`font-display text-lg font-bold uppercase leading-tight ${text}`}>{label}</span>
+    </div>
   )
 }

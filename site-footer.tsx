@@ -5,11 +5,11 @@ export function SiteFooter() {
   return (
     <footer className="relative isolate overflow-hidden bg-foreground text-background">
       <Image
-        src="/images/wine-cave.png"
+        src="/images/wine-cave.jpg"
         alt=""
         fill
         sizes="100vw"
-        className="-z-20 object-cover"
+        className="-z-20 object-cover object-[50%_65%]"
       />
       <div className="absolute inset-0 -z-10 bg-foreground/75" aria-hidden="true" />
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-24 md:flex-row md:items-end md:justify-between md:py-32">

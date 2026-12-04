@@ -1,4 +1,5 @@
 import { Headshot } from './headshot'
+import { TeamLogos } from './team-logos'
 import { formatHandicap, teamHandicap, teams, type Team } from '@/lib/weekend'
 
 export function Rosters() {
@@ -45,9 +46,12 @@ function TeamRoster({ team }: { team: Team }) {
       className="overflow-hidden rounded-lg border border-border bg-card text-card-foreground"
     >
       <header className={`flex items-center justify-between px-6 py-4 ${bar}`}>
-        <h3 id={`${team.id}-heading`} className="font-display text-2xl font-bold uppercase tracking-wider">
-          {team.name}
-        </h3>
+        <div className="flex flex-wrap items-center gap-3">
+          <TeamLogos team={team} height={32} />
+          <h3 id={`${team.id}-heading`} className="font-display text-2xl font-bold uppercase tracking-wider">
+            {team.name}
+          </h3>
+        </div>
         <span className="flex items-baseline gap-2 font-display uppercase">
           <span className="text-xs font-semibold tracking-widest opacity-80">Team HCP</span>
           <span className="text-2xl font-bold tabular-nums">{formatHandicap(teamHandicap(team))}</span>
