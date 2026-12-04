@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <header className="relative isolate overflow-hidden bg-primary text-primary-foreground">
       <Image
-        src="/images/hero-meadow-club.png"
+        src="/images/hero.jpg"
         alt=""
         fill
         priority
@@ -31,6 +31,7 @@ export function Hero() {
             ['#format', 'Format'],
             ['#itinerary', 'Itinerary'],
             ['#venues', 'Venues'],
+            ['#villas', 'Villas'],
             ['/print/itinerary', 'Printables'],
           ].map(([href, label]) => (
             <li key={href}>

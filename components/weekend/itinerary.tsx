@@ -37,13 +37,19 @@ function DayCard({ day, round }: { day: Day; round: number }) {
   return (
     <li className="overflow-hidden rounded-lg border border-border bg-card">
       <div className="relative isolate flex min-h-56 flex-col justify-end gap-2 px-6 py-5 text-primary-foreground sm:min-h-72 sm:flex-row sm:items-end sm:justify-between">
-        <Image
-          src={day.image.src}
-          alt={day.image.alt}
-          fill
-          sizes="(min-width: 1152px) 1152px, 100vw"
-          className="-z-20 object-cover"
-        />
+        <div className="absolute inset-0 -z-20 grid" style={{ gridTemplateColumns: day.image2 ? '1fr 1fr' : '1fr' }}>
+          {[day.image, day.image2].filter(Boolean).map((img) => (
+            <div key={img!.src} className="relative">
+              <Image
+                src={img!.src}
+                alt={img!.alt}
+                fill
+                sizes={day.image2 ? '(min-width: 1152px) 576px, 50vw' : '(min-width: 1152px) 1152px, 100vw'}
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/40 to-transparent" aria-hidden="true" />
         <div className="flex items-baseline gap-4">
           <h3 className="font-display text-4xl font-bold uppercase leading-none">{day.weekday}</h3>
