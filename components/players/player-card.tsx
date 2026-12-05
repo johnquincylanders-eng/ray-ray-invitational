@@ -1,4 +1,5 @@
 import { Headshot } from '@/components/weekend/headshot'
+import { TurtleTake } from '@/components/weekend/turtle-take'
 import { formatHandicap, scouting, type Player, type Team } from '@/lib/weekend'
 
 export function PlayerCard({ player, team }: { player: Player; team: Team }) {
@@ -67,6 +68,7 @@ export function PlayerCard({ player, team }: { player: Player; team: Team }) {
               <span className={`font-display text-sm font-semibold uppercase tracking-widest ${text}`}>Pro comp </span>
               <span className="font-semibold">{report.proComp}</span>
             </p>
+            <TurtleTake take={report.turtle} textClass={text} />
           </div>
         ) : player.bullets.length > 0 ? (
           <ul className="flex flex-col gap-2 leading-relaxed text-pretty text-muted-foreground">

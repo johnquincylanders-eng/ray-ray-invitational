@@ -52,10 +52,10 @@ export function Hero() {
             A 40th birthday golf weekend
           </p>
           <h1 className="font-display text-6xl leading-none font-bold uppercase text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-7xl md:text-8xl">
-            The Ray Ray Cup
+            The Ray Ray Invitational
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-pretty text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
-            Eight players. Two teams. Three days of grinding. Welcome to The Ray Ray Cup.
+            Eight players. Two teams. Three days of grinding. Welcome to The Ray Ray Invitational.
             April 23–25, 2027.
           </p>
         </div>

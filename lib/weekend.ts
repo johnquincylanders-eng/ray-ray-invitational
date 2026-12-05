@@ -3,7 +3,7 @@ export type Slot = {
   title: string
   detail: string
   clock?: string
-  matches?: { tee: string; legends: string; elite: string; legendsIds: string[]; eliteIds: string[] }[]
+  matches?: { tee: string; legends: string; elite: string; legendsIds: string[]; eliteIds: string[]; preview?: string }[]
   image?: { src: string; alt: string; position?: string }
   points?: number
 }
@@ -47,7 +47,7 @@ export const teams: Team[] = [
     tone: 'primary',
     logos: [{ src: '/images/logos/meadow-club.png', alt: 'Meadow Club logo' }],
     players: [
-      { slug: 'john-landers', name: 'John Landers', handicap: 0.3, captain: true, nickname: 'Ray Ray', note: 'Birthday boy', photo: '/images/players/john-landers.jpg', photoFocus: '45% 30%', bullets: [] },
+      { slug: 'john-landers', name: 'John Landers', handicap: 0.3, captain: true, nickname: 'Ray Ray', photo: '/images/players/john-landers.jpg', photoFocus: '45% 30%', bullets: [] },
       {
         slug: 'phil-heyneker',
         nickname: 'Horserace Winner',
@@ -131,7 +131,7 @@ export const teams: Team[] = [
 // List each team lowest handicap first, everywhere the site shows players.
 teams.forEach((team) => team.players.sort((a, b) => a.handicap - b.handicap))
 
-export type Scouting ={ strengths: string[]; weaknesses: string[]; proComp: string }
+export type Scouting = { strengths: string[]; weaknesses: string[]; proComp: string; turtle?: string }
 
 export const scouting: Record<string, Scouting> = {
   "ben-green": {
@@ -145,7 +145,8 @@ export const scouting: Record<string, Scouting> = {
       "Mental midget",
       "Zero clutch gene: folds under pressure, every time"
     ],
-    "proComp": "Bryson DeChambeau"
+    "proComp": "Bryson DeChambeau",
+    "turtle": ""
   },
   "dylan-green": {
     "strengths": [
@@ -158,7 +159,8 @@ export const scouting: Record<string, Scouting> = {
       "Instagram ads",
       "Wedge game: if you see him holding a wedge, look away"
     ],
-    "proComp": "Dustin Johnson"
+    "proComp": "Dustin Johnson",
+    "turtle": ""
   },
   "phil-heyneker": {
     "strengths": [
@@ -171,7 +173,8 @@ export const scouting: Record<string, Scouting> = {
       "3-iron looks like a lob wedge",
       "Heyneker temper (generational family issue)"
     ],
-    "proComp": "Sergio García"
+    "proComp": "Sergio García",
+    "turtle": ""
   },
   "kyle-roslyn": {
     "strengths": [
@@ -184,7 +187,8 @@ export const scouting: Record<string, Scouting> = {
       "Loves wearing Speedos",
       "Plays public golf (eww)"
     ],
-    "proComp": "Rickie Fowler"
+    "proComp": "Rickie Fowler",
+    "turtle": ""
   },
   "shane-gilroy": {
     "strengths": [
@@ -196,7 +200,8 @@ export const scouting: Record<string, Scouting> = {
       "Chose Bryn Mawr, PA over Mill Valley, CA (idiot)",
       "Still can’t beat his dad in golf (dad is a +2!)"
     ],
-    "proComp": "Ernie Els"
+    "proComp": "Ernie Els",
+    "turtle": ""
   },
   "john-landers": {
     "strengths": [
@@ -209,7 +214,8 @@ export const scouting: Record<string, Scouting> = {
       "Sand game: auto double bogey",
       "Manhattans"
     ],
-    "proComp": "Tiger Woods"
+    "proComp": "Tiger Woods",
+    "turtle": ""
   },
   "andrew-balshi": {
     "strengths": [
@@ -222,7 +228,8 @@ export const scouting: Record<string, Scouting> = {
       "Shallow swing: Brewski loves hossle rockets",
       "Over/under for disagreements with his caddy is set at 30"
     ],
-    "proComp": "Miguel Ángel Jiménez"
+    "proComp": "Miguel Ángel Jiménez",
+    "turtle": ""
   },
   "johnny-boynton": {
     "strengths": [
@@ -235,7 +242,8 @@ export const scouting: Record<string, Scouting> = {
       "No mulligans: believes 3–5 mulligans per round is totally legit",
       "Putting: odds-on favorite for most 3-putts (and 4-putts) for the weekend"
     ],
-    "proComp": "Rory McIlroy"
+    "proComp": "Rory McIlroy",
+    "turtle": ""
   }
 }
 
@@ -260,8 +268,8 @@ export const days: Day[] = [
         title: 'Fourball',
         detail: 'Two matches. Best ball of each pair counts on every hole.',
         matches: [
-          { tee: '9:00 AM', legends: 'Benny & Dylan', elite: 'Johnny & K Ros', legendsIds: ['ben-green', 'dylan-green'], eliteIds: ['johnny-boynton', 'kyle-roslyn'] },
-          { tee: '9:10 AM', legends: 'John & Phil', elite: 'Shane & Balshi', legendsIds: ['john-landers', 'phil-heyneker'], eliteIds: ['shane-gilroy', 'andrew-balshi'] },
+          { tee: '9:00 AM', legends: 'Benny & Dylan', elite: 'Johnny & K Ros', legendsIds: ['ben-green', 'dylan-green'], eliteIds: ['johnny-boynton', 'kyle-roslyn'], preview: '' },
+          { tee: '9:10 AM', legends: 'John & Phil', elite: 'Shane & Balshi', legendsIds: ['john-landers', 'phil-heyneker'], eliteIds: ['shane-gilroy', 'andrew-balshi'], preview: '' },
         ],
         points: 2,
       },
@@ -289,8 +297,8 @@ export const days: Day[] = [
         title: 'Fourball',
         detail: 'Two matches. Same format, new pairings.',
         matches: [
-          { tee: '8:00 AM', legends: 'DG & John', elite: 'Shane & K Ros', legendsIds: ['dylan-green', 'john-landers'], eliteIds: ['shane-gilroy', 'kyle-roslyn'] },
-          { tee: '8:10 AM', legends: 'Phil & Benny', elite: 'Balshi & Johnny', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['andrew-balshi', 'johnny-boynton'] },
+          { tee: '8:00 AM', legends: 'Phil & Benny', elite: 'Balshi & Johnny', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['andrew-balshi', 'johnny-boynton'], preview: '' },
+          { tee: '8:10 AM', legends: 'DG & John', elite: 'Shane & K Ros', legendsIds: ['dylan-green', 'john-landers'], eliteIds: ['shane-gilroy', 'kyle-roslyn'], preview: '' },
         ],
         points: 2,
       },
@@ -300,8 +308,8 @@ export const days: Day[] = [
         title: '2-Man Scramble',
         detail: 'Two matches. Both hit, pick the best, play from there.',
         matches: [
-          { tee: '1:30 PM', legends: 'Benny & John', elite: 'Balshi & K Ros', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['andrew-balshi', 'kyle-roslyn'] },
-          { tee: '1:40 PM', legends: 'Phil & DG', elite: 'Johnny & Shane', legendsIds: ['phil-heyneker', 'dylan-green'], eliteIds: ['johnny-boynton', 'shane-gilroy'] },
+          { tee: '1:30 PM', legends: 'Benny & John', elite: 'Balshi & K Ros', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['andrew-balshi', 'kyle-roslyn'], preview: '' },
+          { tee: '1:40 PM', legends: 'Phil & DG', elite: 'Johnny & Shane', legendsIds: ['phil-heyneker', 'dylan-green'], eliteIds: ['johnny-boynton', 'shane-gilroy'], preview: '' },
         ],
         points: 2,
       },
@@ -327,10 +335,10 @@ export const days: Day[] = [
         title: 'Singles',
         detail: 'Four matches, everyone plays one on one. Matchups set by the captains on Saturday night.',
         matches: [
-          { tee: '8:30 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
-          { tee: '8:30 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
-          { tee: '8:40 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
-          { tee: '8:40 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
+          { tee: '8:30 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [], preview: '' },
+          { tee: '8:30 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [], preview: '' },
+          { tee: '8:40 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [], preview: '' },
+          { tee: '8:40 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [], preview: '' },
         ],
         points: 4,
       },

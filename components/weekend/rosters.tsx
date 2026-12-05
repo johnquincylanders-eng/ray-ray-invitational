@@ -1,5 +1,6 @@
 import { Headshot } from './headshot'
 import { TeamLogos } from './team-logos'
+import { TurtleTake } from './turtle-take'
 import { formatHandicap, scouting, teamHandicap, teams, type Player, type Team } from '@/lib/weekend'
 
 export function Rosters() {
@@ -148,6 +149,7 @@ function PlayerRow({ player, team, index }: { player: Player; team: Team; index:
                 <span className={`font-display text-sm font-semibold uppercase tracking-widest ${text}`}>Pro comp </span>
                 <span className="font-semibold">{report.proComp}</span>
               </p>
+              <TurtleTake take={report.turtle} textClass={text} />
             </>
           ) : (
             <p className="text-sm italic text-muted-foreground">Scouting report coming soon.</p>
