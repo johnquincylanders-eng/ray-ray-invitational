@@ -15,6 +15,7 @@ export function Hero() {
         alt=""
         fill
         priority
+        unoptimized
         sizes="100vw"
         className="-z-20 object-cover object-[50%_45%]"
       />

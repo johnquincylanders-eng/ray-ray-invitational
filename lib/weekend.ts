@@ -269,6 +269,7 @@ export const days: Day[] = [
         title: 'Dining Room Dinner',
         clock: '7:00 PM',
         detail: 'Opening toast and a look ahead to Saturday.',
+        image: { src: '/images/friday-dinner.jpg', alt: 'The round Mayacama dining room under a wrought-iron chandelier, tables set for dinner', position: '50% 70%' },
       },
     ],
   },
@@ -306,7 +307,7 @@ export const days: Day[] = [
         title: 'Wine Cave Dinner',
         clock: '7:00 PM',
         detail: 'Standings update heading into Sunday.',
-        image: { src: '/images/wine-cave.jpg', alt: 'The Mayacama wine cave entrance lit at dusk, set for dinner', position: '50% 62%' },
+        image: { src: '/images/wine-cave.jpg', alt: 'The Mayacama wine cave entrance lit at dusk, set for dinner', position: '50% 100%' },
       },
     ],
   },
@@ -316,7 +317,7 @@ export const days: Day[] = [
     date: 'April 25',
     venue: 'Mayacama',
     theme: 'Final day',
-    image: { src: '/images/day-sunday.jpg', alt: 'A tree-lined Mayacama fairway running down to the green' },
+    image: { src: '/images/day-sunday-oak.jpg', alt: 'A lone oak beside a Mayacama green in golden evening light, with tall grass in the foreground', position: '50% 55%' },
     slots: [
       {
         time: 'Morning',

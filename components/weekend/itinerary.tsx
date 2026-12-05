@@ -95,7 +95,7 @@ function SlotItem({ slot }: { slot: Slot }) {
       <p className="max-w-2xl leading-relaxed text-muted-foreground">{slot.detail}</p>
 
       {slot.matches && (
-        <ul className="mt-2 grid gap-4 lg:grid-cols-2">
+        <ul className="mt-2 flex max-w-2xl flex-col gap-4">
           {slot.matches.map((m) => (
             <li key={m.tee} className="rounded-md border border-border bg-background p-4">
               <p className="mb-3 font-display text-xs font-semibold uppercase tracking-widest text-accent">
