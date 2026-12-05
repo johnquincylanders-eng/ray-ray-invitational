@@ -3,7 +3,7 @@ export type Slot = {
   title: string
   detail: string
   clock?: string
-  matches?: { tee: string; legends: string; elite: string; legendsIds: string[]; eliteIds: string[] }[]
+  matches?: { tee: string; legends: string; elite: string; legendsIds: string[]; eliteIds: string[]; preview?: string }[]
   image?: { src: string; alt: string; position?: string }
   points?: number
 }
@@ -128,7 +128,10 @@ export const teams: Team[] = [
   },
 ]
 
-export type Scouting = { strengths: string[]; weaknesses: string[]; proComp: string }
+// List each team lowest handicap first, everywhere the site shows players.
+teams.forEach((team) => team.players.sort((a, b) => a.handicap - b.handicap))
+
+export type Scouting ={ strengths: string[]; weaknesses: string[]; proComp: string }
 
 export const scouting: Record<string, Scouting> = {
   "ben-green": {
@@ -168,7 +171,7 @@ export const scouting: Record<string, Scouting> = {
       "3-iron looks like a lob wedge",
       "Heyneker temper (generational family issue)"
     ],
-    "proComp": "Miguel Ángel Jiménez, Sergio García"
+    "proComp": "Sergio García"
   },
   "kyle-roslyn": {
     "strengths": [
@@ -257,8 +260,12 @@ export const days: Day[] = [
         title: 'Meadow Club Fourball',
         detail: 'Two matches. Best ball of each pair counts on every hole.',
         matches: [
-          { tee: '9:00 AM', legends: 'Benny & Dylan', elite: 'Johnny & K Ros', legendsIds: ['ben-green', 'dylan-green'], eliteIds: ['johnny-boynton', 'kyle-roslyn'] },
-          { tee: '9:10 AM', legends: 'John & Phil', elite: 'Shane & Balshi', legendsIds: ['john-landers', 'phil-heyneker'], eliteIds: ['shane-gilroy', 'andrew-balshi'] },
+          { tee: '9:00 AM', legends: 'Benny & Dylan', elite: 'Johnny & K Ros', legendsIds: ['ben-green', 'dylan-green'], eliteIds: ['johnny-boynton', 'kyle-roslyn'],
+            preview: '',
+          },
+          { tee: '9:10 AM', legends: 'John & Phil', elite: 'Shane & Balshi', legendsIds: ['john-landers', 'phil-heyneker'], eliteIds: ['shane-gilroy', 'andrew-balshi'],
+            preview: '',
+          },
         ],
         points: 2,
       },
@@ -279,15 +286,19 @@ export const days: Day[] = [
     date: 'April 24',
     venue: 'Mayacama',
     theme: 'Moving day',
-    image: { src: '/images/day-saturday.jpg', alt: 'A Mayacama fairway and pond in the valley under a blue sky', position: '50% 60%' },
+    image: { src: '/images/hero.jpg', alt: 'The Mayacama clubhouse on the hillside above a pond and a striped fairway', position: '50% 45%' },
     slots: [
       {
         time: 'Morning',
         title: 'Fourball',
         detail: 'Two matches. Same format, new pairings.',
         matches: [
-          { tee: '8:00 AM', legends: 'DG & John', elite: 'Shane & K Ros', legendsIds: ['dylan-green', 'john-landers'], eliteIds: ['shane-gilroy', 'kyle-roslyn'] },
-          { tee: '8:10 AM', legends: 'Phil & Benny', elite: 'Balshi & Johnny', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['andrew-balshi', 'johnny-boynton'] },
+          { tee: '8:00 AM', legends: 'DG & John', elite: 'Shane & K Ros', legendsIds: ['dylan-green', 'john-landers'], eliteIds: ['shane-gilroy', 'kyle-roslyn'],
+            preview: '',
+          },
+          { tee: '8:10 AM', legends: 'Phil & Benny', elite: 'Balshi & Johnny', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['andrew-balshi', 'johnny-boynton'],
+            preview: '',
+          },
         ],
         points: 2,
       },
@@ -297,8 +308,12 @@ export const days: Day[] = [
         title: '2-Man Scramble',
         detail: 'Two matches. Both hit, pick the best, play from there.',
         matches: [
-          { tee: '1:30 PM', legends: 'Benny & John', elite: 'Balshi & K Ros', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['andrew-balshi', 'kyle-roslyn'] },
-          { tee: '1:40 PM', legends: 'Phil & DG', elite: 'Johnny & Shane', legendsIds: ['phil-heyneker', 'dylan-green'], eliteIds: ['johnny-boynton', 'shane-gilroy'] },
+          { tee: '1:30 PM', legends: 'Benny & John', elite: 'Balshi & K Ros', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['andrew-balshi', 'kyle-roslyn'],
+            preview: '',
+          },
+          { tee: '1:40 PM', legends: 'Phil & DG', elite: 'Johnny & Shane', legendsIds: ['phil-heyneker', 'dylan-green'], eliteIds: ['johnny-boynton', 'shane-gilroy'],
+            preview: '',
+          },
         ],
         points: 2,
       },

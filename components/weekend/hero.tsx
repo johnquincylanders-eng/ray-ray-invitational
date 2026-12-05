@@ -11,13 +11,13 @@ export function Hero() {
   return (
     <header className="relative isolate overflow-hidden bg-primary text-primary-foreground">
       <Image
-        src="/images/hero.jpg"
+        src="/images/day-saturday.jpg"
         alt=""
         fill
         priority
         unoptimized
         sizes="100vw"
-        className="-z-20 object-cover object-[50%_45%]"
+        className="-z-20 object-cover object-[50%_60%]"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/20 via-primary/25 to-primary/90" aria-hidden="true" />
 

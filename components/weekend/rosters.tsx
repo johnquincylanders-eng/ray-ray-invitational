@@ -1,6 +1,6 @@
 import { Headshot } from './headshot'
 import { TeamLogos } from './team-logos'
-import { formatHandicap, teamHandicap, teams, type Team } from '@/lib/weekend'
+import { formatHandicap, scouting, teamHandicap, teams, type Player, type Team } from '@/lib/weekend'
 
 export function Rosters() {
   return (
@@ -16,10 +16,11 @@ export function Rosters() {
           </h2>
           <p className="max-w-xl leading-relaxed text-pretty text-muted-foreground">
             The home side from Marin against the visitors from out east. Eight players, two captains, one trophy.
+            Tap a player for the scouting report.
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid items-start gap-6 md:grid-cols-2">
           {teams.map((team) => (
             <TeamRoster key={team.id} team={team} />
           ))}
@@ -38,7 +39,6 @@ export function Rosters() {
 
 function TeamRoster({ team }: { team: Team }) {
   const bar = team.tone === 'accent' ? 'bg-accent text-accent-foreground' : 'bg-primary text-primary-foreground'
-  const text = team.tone === 'accent' ? 'text-accent' : 'text-primary'
 
   return (
     <article
@@ -60,37 +60,99 @@ function TeamRoster({ team }: { team: Team }) {
 
       <div className="flex items-center justify-between border-b border-border bg-secondary px-6 py-2 font-display text-xs font-semibold uppercase tracking-widest text-muted-foreground">
         <span>Player</span>
-        <span>Index</span>
+        <span className="pr-9">Index</span>
       </div>
 
       <ol className="flex flex-col">
         {team.players.map((player, index) => (
-          <li
-            key={player.name}
-            className="flex items-center gap-4 border-b border-border px-6 py-4 last:border-b-0"
-          >
-            <span className={`w-6 font-display text-lg font-bold tabular-nums ${text}`} aria-hidden="true">
-              {index + 1}
-            </span>
-            <Headshot player={player} tone={team.tone} className="size-12 rounded-full" />
-            <span className="flex flex-1 flex-col">
-              <span className="font-display text-2xl font-semibold uppercase leading-tight">{player.name}</span>
-              {player.note && <span className="text-sm text-muted-foreground">{player.note}</span>}
-            </span>
-            {player.captain && (
-              <span
-                className={`rounded-sm px-2 py-1 font-display text-xs font-bold uppercase tracking-widest ${bar}`}
-              >
-                Captain
-              </span>
-            )}
-            <span className="w-14 text-right font-display text-2xl font-bold tabular-nums">
-              <span className="sr-only">Handicap </span>
-              {formatHandicap(player.handicap)}
-            </span>
-          </li>
+          <PlayerRow key={player.slug} player={player} team={team} index={index} />
         ))}
       </ol>
     </article>
+  )
+}
+
+function PlayerRow({ player, team, index }: { player: Player; team: Team; index: number }) {
+  const bar = team.tone === 'accent' ? 'bg-accent text-accent-foreground' : 'bg-primary text-primary-foreground'
+  const text = team.tone === 'accent' ? 'text-accent' : 'text-primary'
+  const dot = team.tone === 'accent' ? 'bg-accent' : 'bg-primary'
+  const report = scouting[player.slug]
+
+  return (
+    <li className="border-b border-border last:border-b-0">
+      <details className="group">
+        <summary className="flex cursor-pointer list-none items-center gap-4 px-6 py-4 transition-colors hover:bg-secondary/60 [&::-webkit-details-marker]:hidden">
+          <span className={`w-6 font-display text-lg font-bold tabular-nums ${text}`} aria-hidden="true">
+            {index + 1}
+          </span>
+          <Headshot player={player} tone={team.tone} className="size-12 rounded-full" />
+          <span className="flex flex-1 flex-col">
+            <span className="font-display text-2xl font-semibold uppercase leading-tight">{player.name}</span>
+            {(player.note || player.nickname) && (
+              <span className="text-sm text-muted-foreground">
+                {player.note ?? `“${player.nickname}”`}
+              </span>
+            )}
+          </span>
+          {player.captain && (
+            <span className={`rounded-sm px-2 py-1 font-display text-xs font-bold uppercase tracking-widest ${bar}`}>
+              Captain
+            </span>
+          )}
+          <span className="w-14 text-right font-display text-2xl font-bold tabular-nums">
+            <span className="sr-only">Handicap </span>
+            {formatHandicap(player.handicap)}
+          </span>
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          >
+            <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </summary>
+
+        <div className="flex flex-col gap-4 border-t border-border bg-secondary/40 px-6 py-5 sm:pl-16">
+          {player.nickname && (
+            <p className={`font-display text-lg font-semibold uppercase tracking-wide ${text}`}>
+              &ldquo;{player.nickname}&rdquo;
+            </p>
+          )}
+          {report ? (
+            <>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {(
+                  [
+                    ['Key strengths', report.strengths],
+                    ['Weaknesses', report.weaknesses],
+                  ] as const
+                ).map(([label, items]) => (
+                  <div key={label} className="flex flex-col gap-2">
+                    <h4 className={`font-display text-sm font-semibold uppercase tracking-widest ${text}`}>{label}</h4>
+                    <ul className="flex flex-col gap-2 text-sm leading-relaxed text-pretty text-muted-foreground">
+                      {items.map((item) => (
+                        <li key={item} className="flex gap-3">
+                          <span className={`mt-2 size-1.5 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <p className="border-t border-border pt-3 text-sm">
+                <span className={`font-display text-sm font-semibold uppercase tracking-widest ${text}`}>Pro comp </span>
+                <span className="font-semibold">{report.proComp}</span>
+              </p>
+            </>
+          ) : (
+            <p className="text-sm italic text-muted-foreground">Scouting report coming soon.</p>
+          )}
+        </div>
+      </details>
+    </li>
   )
 }
