@@ -12,9 +12,9 @@ export default function Page() {
       <Hero />
       <main>
         <Rosters />
+        <Venues />
         <Format />
         <Itinerary />
-        <Venues />
         <Villas />
       </main>
       <SiteFooter />

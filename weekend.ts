@@ -89,7 +89,7 @@ export const teams: Team[] = [
     players: [
       {
         slug: 'johnny-boynton',
-        nickname: 'Three Sleeves / JoNoobz',
+        nickname: 'Three Sleeves',
         name: 'Johnny Boynton',
         handicap: 17.7,
         captain: true,
@@ -128,7 +128,10 @@ export const teams: Team[] = [
   },
 ]
 
-export type Scouting = { strengths: string[]; weaknesses: string[]; proComp: string }
+// List each team lowest handicap first, everywhere the site shows players.
+teams.forEach((team) => team.players.sort((a, b) => a.handicap - b.handicap))
+
+export type Scouting ={ strengths: string[]; weaknesses: string[]; proComp: string }
 
 export const scouting: Record<string, Scouting> = {
   "ben-green": {
@@ -168,7 +171,7 @@ export const scouting: Record<string, Scouting> = {
       "3-iron looks like a lob wedge",
       "Heyneker temper (generational family issue)"
     ],
-    "proComp": "Miguel Ángel Jiménez, Sergio García"
+    "proComp": "Sergio García"
   },
   "kyle-roslyn": {
     "strengths": [
@@ -254,7 +257,7 @@ export const days: Day[] = [
     slots: [
       {
         time: 'Morning',
-        title: 'Meadow Club Fourball',
+        title: 'Fourball',
         detail: 'Two matches. Best ball of each pair counts on every hole.',
         matches: [
           { tee: '9:00 AM', legends: 'Benny & Dylan', elite: 'Johnny & K Ros', legendsIds: ['ben-green', 'dylan-green'], eliteIds: ['johnny-boynton', 'kyle-roslyn'] },
@@ -269,6 +272,7 @@ export const days: Day[] = [
         title: 'Dining Room Dinner',
         clock: '7:00 PM',
         detail: 'Opening toast and a look ahead to Saturday.',
+        image: { src: '/images/friday-dinner.jpg', alt: 'The round Mayacama dining room under a wrought-iron chandelier, tables set for dinner', position: '50% 70%' },
       },
     ],
   },
@@ -278,7 +282,7 @@ export const days: Day[] = [
     date: 'April 24',
     venue: 'Mayacama',
     theme: 'Moving day',
-    image: { src: '/images/day-saturday.jpg', alt: 'A Mayacama fairway and pond in the valley under a blue sky', position: '50% 60%' },
+    image: { src: '/images/hero.jpg', alt: 'The Mayacama clubhouse on the hillside above a pond and a striped fairway', position: '50% 45%' },
     slots: [
       {
         time: 'Morning',
@@ -306,7 +310,7 @@ export const days: Day[] = [
         title: 'Wine Cave Dinner',
         clock: '7:00 PM',
         detail: 'Standings update heading into Sunday.',
-        image: { src: '/images/wine-cave.jpg', alt: 'The Mayacama wine cave entrance lit at dusk, set for dinner', position: '50% 62%' },
+        image: { src: '/images/wine-cave.jpg', alt: 'The Mayacama wine cave entrance lit at dusk, set for dinner', position: '50% 100%' },
       },
     ],
   },
@@ -316,13 +320,18 @@ export const days: Day[] = [
     date: 'April 25',
     venue: 'Mayacama',
     theme: 'Final day',
-    image: { src: '/images/day-sunday.jpg', alt: 'A tree-lined Mayacama fairway running down to the green' },
+    image: { src: '/images/day-sunday-oak.jpg', alt: 'A lone oak beside a Mayacama green in golden evening light, with tall grass in the foreground', position: '50% 55%' },
     slots: [
       {
         time: 'Morning',
         title: 'Singles',
-        clock: '8:30 & 8:40 AM',
         detail: 'Four matches, everyone plays one on one. Matchups set by the captains on Saturday night.',
+        matches: [
+          { tee: '8:30 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
+          { tee: '8:30 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
+          { tee: '8:40 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
+          { tee: '8:40 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
+        ],
         points: 4,
       },
       {

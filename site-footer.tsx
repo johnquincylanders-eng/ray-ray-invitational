@@ -19,7 +19,7 @@ export function SiteFooter() {
           </p>
           <p className="font-display text-5xl font-bold uppercase leading-none md:text-6xl">See you on the first tee</p>
           <p className="leading-relaxed text-background/80">
-            Forty years in the making. Pack the rain gear, bring your A-game.
+            Forty years in the making. Bring your A-game.
           </p>
         </div>
         <p className="font-display text-sm font-semibold uppercase tracking-widest text-background/80">

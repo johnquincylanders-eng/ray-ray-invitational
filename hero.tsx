@@ -11,12 +11,13 @@ export function Hero() {
   return (
     <header className="relative isolate overflow-hidden bg-primary text-primary-foreground">
       <Image
-        src="/images/hero.jpg"
+        src="/images/day-saturday.jpg"
         alt=""
         fill
         priority
+        unoptimized
         sizes="100vw"
-        className="-z-20 object-cover object-[50%_45%]"
+        className="-z-20 object-cover object-[50%_60%]"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/20 via-primary/25 to-primary/90" aria-hidden="true" />
 
@@ -29,9 +30,9 @@ export function Hero() {
           {[
             ['#teams', 'Teams'],
             ['/players', 'Players'],
+            ['#venues', 'Venues'],
             ['#format', 'Format'],
             ['#itinerary', 'Itinerary'],
-            ['#venues', 'Venues'],
             ['#villas', 'Villas'],
             ['/print/itinerary', 'Printables'],
           ].map(([href, label]) => (
@@ -54,8 +55,8 @@ export function Hero() {
             The Ray Ray Invitational
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-pretty text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
-            Eight players. Two teams. Three days of match play from Marin to Sonoma — Meadow Club
-            on Friday, Mayacama through Sunday. April 23–25, 2027.
+            Eight players. Two teams. Three days of grinding. Welcome to The Ray Ray Invitational.
+            April 23–25, 2027.
           </p>
         </div>
 
