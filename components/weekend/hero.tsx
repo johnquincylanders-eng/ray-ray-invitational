@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { Countdown } from './countdown'
+import { TeamLogos } from './team-logos'
 import { EVENT_NAME, pointsToWin, teams, totalPoints, type Team } from '@/lib/weekend'
 
 function formatPoints(value: number) {
@@ -15,9 +16,9 @@ export function Hero() {
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover"
+        className="-z-20 object-cover object-[50%_45%]"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/70 via-primary/80 to-primary" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/20 via-primary/25 to-primary/90" aria-hidden="true" />
 
       <nav
         aria-label="Sections"
@@ -46,13 +47,13 @@ export function Hero() {
 
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 pt-12 pb-20 md:pt-24 md:pb-28">
         <div className="rise flex flex-col gap-6">
-          <p className="font-display text-base font-semibold uppercase tracking-[0.3em] text-primary-foreground/80">
+          <p className="font-display text-base font-semibold uppercase tracking-[0.3em] text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
             A 40th birthday golf weekend
           </p>
-          <h1 className="font-display text-6xl leading-none font-bold uppercase text-balance sm:text-8xl md:text-9xl">
+          <h1 className="font-display text-6xl leading-none font-bold uppercase text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-8xl md:text-9xl">
             The Ray Ray Invitational
           </h1>
-          <p className="max-w-xl text-lg leading-relaxed text-pretty text-primary-foreground/90">
+          <p className="max-w-xl text-lg leading-relaxed text-pretty text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
             Eight players. Two teams. Three days of match play from Marin to Sonoma — Meadow Club
             on Friday, Mayacama through Sunday. April 23–25, 2027.
           </p>
@@ -111,6 +112,7 @@ function TeamPanel({ team }: { team: Team }) {
     <div className="flex flex-col">
       <div className={`h-2 ${bar}`} aria-hidden="true" />
       <div className="flex flex-col items-center gap-2 px-3 py-6 text-center sm:py-8">
+        <TeamLogos team={team} height={36} />
         <span className={`font-display text-base font-bold uppercase leading-tight tracking-wider text-balance sm:text-2xl ${text}`}>
           {team.name}
         </span>
