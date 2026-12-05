@@ -5,16 +5,21 @@ import { Rosters } from '@/components/weekend/rosters'
 import { SiteFooter } from '@/components/weekend/site-footer'
 import { Venues } from '@/components/weekend/venues'
 import { Villas } from '@/components/weekend/villas'
+import { getResults } from '@/lib/results'
 
-export default function Page() {
+// Read live results on every visit so posted scores show up right away.
+export const dynamic = 'force-dynamic'
+
+export default async function Page() {
+  const results = await getResults()
   return (
     <>
-      <Hero />
+      <Hero results={results} />
       <main>
         <Rosters />
         <Venues />
         <Format />
-        <Itinerary />
+        <Itinerary results={results} />
         <Villas />
       </main>
       <SiteFooter />

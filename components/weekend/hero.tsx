@@ -2,12 +2,13 @@ import Image from 'next/image'
 import { Countdown } from './countdown'
 import { TeamLogos } from './team-logos'
 import { EVENT_NAME, pointsToWin, teams, totalPoints, type Team } from '@/lib/weekend'
+import { golfGeniusUrl, tally, type Results } from '@/lib/results'
 
 function formatPoints(value: number) {
   return Number.isInteger(value) ? `${value}` : `${Math.floor(value)}½`
 }
 
-export function Hero() {
+export function Hero({ results }: { results: Results }) {
   return (
     <header className="relative isolate overflow-hidden bg-primary text-primary-foreground">
       <Image
@@ -60,14 +61,16 @@ export function Hero() {
           </p>
         </div>
 
-        <Scoreboard />
+        <Scoreboard results={results} />
       </div>
     </header>
   )
 }
 
-function Scoreboard() {
+function Scoreboard({ results }: { results: Results }) {
   const [home, away] = teams
+  const { points, decided } = tally(results)
+  const leaderboard = golfGeniusUrl()
   return (
     <section
       aria-label="Scoreboard"
@@ -75,14 +78,14 @@ function Scoreboard() {
       style={{ animationDelay: '150ms' }}
     >
       <div className="grid grid-cols-[1fr_auto_1fr] items-stretch">
-        <TeamPanel team={home} />
+        <TeamPanel team={home} points={points[home.id]} />
         <div className="flex flex-col items-center justify-center gap-1 border-x border-border px-3 py-6 sm:px-10">
           <span className="font-display text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             Points
           </span>
           <span className="font-display text-sm font-semibold uppercase tracking-widest">vs</span>
         </div>
-        <TeamPanel team={away} />
+        <TeamPanel team={away} points={points[away.id]} />
       </div>
 
       <dl className="grid grid-cols-3 border-t border-border bg-muted font-display uppercase">
@@ -95,17 +98,39 @@ function Scoreboard() {
           <dd className="text-3xl font-bold tabular-nums text-accent">{formatPoints(pointsToWin)}</dd>
         </div>
         <div className="flex flex-col gap-1 px-4 py-4 sm:px-6">
-          <dt className="text-xs font-semibold tracking-widest text-muted-foreground">Days to first tee</dt>
-          <dd className="text-3xl font-bold">
-            <Countdown />
-          </dd>
+          {decided > 0 ? (
+            <>
+              <dt className="text-xs font-semibold tracking-widest text-muted-foreground">Matches played</dt>
+              <dd className="text-3xl font-bold tabular-nums">
+                {decided}
+                <span className="text-lg text-muted-foreground">/{totalPoints}</span>
+              </dd>
+            </>
+          ) : (
+            <>
+              <dt className="text-xs font-semibold tracking-widest text-muted-foreground">Days to first tee</dt>
+              <dd className="text-3xl font-bold">
+                <Countdown />
+              </dd>
+            </>
+          )}
         </div>
       </dl>
+      {leaderboard && (
+        <a
+          href={leaderboard}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block border-t border-border bg-primary px-4 py-3 text-center font-display text-sm font-bold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          Live hole-by-hole scoring on Golf Genius →
+        </a>
+      )}
     </section>
   )
 }
 
-function TeamPanel({ team }: { team: Team }) {
+function TeamPanel({ team, points }: { team: Team; points: number }) {
   const bar = team.tone === 'accent' ? 'bg-accent' : 'bg-primary'
   const text = team.tone === 'accent' ? 'text-accent' : 'text-primary'
   const captain = team.players.find((p) => p.captain)
@@ -117,7 +142,7 @@ function TeamPanel({ team }: { team: Team }) {
         <span className={`font-display text-base font-bold uppercase leading-tight tracking-wider text-balance sm:text-2xl ${text}`}>
           {team.name}
         </span>
-        <span className="font-display text-5xl font-bold tabular-nums sm:text-7xl">0</span>
+        <span className="font-display text-5xl font-bold tabular-nums sm:text-7xl">{formatPoints(points)}</span>
         {captain && <span className="text-sm text-muted-foreground">Captain {captain.name}</span>}
       </div>
     </div>

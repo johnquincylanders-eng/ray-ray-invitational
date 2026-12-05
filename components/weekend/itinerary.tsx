@@ -1,10 +1,12 @@
 import Image from 'next/image'
 import { days, teams, type Day, type Slot, type Team } from '@/lib/weekend'
+import { matchId, teamName, type Results } from '@/lib/results'
 
 const lookup = Object.fromEntries(teams.flatMap((t) => t.players.map((p) => [p.slug, { player: p, team: t }])))
 const teamTone = Object.fromEntries(teams.map((t) => [t.id, t.tone])) as Record<Team['id'], Team['tone']>
+const shortName = (slug: string) => (slug === 'andrew-balshi' ? 'Balshi' : lookup[slug]?.player.name.split(' ')[0] ?? 'TBD')
 
-export function Itinerary() {
+export function Itinerary({ results }: { results: Results }) {
   return (
     <section id="itinerary" aria-labelledby="itinerary-heading" className="border-y border-border bg-secondary">
       <div className="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-12 md:py-16">
@@ -28,7 +30,7 @@ export function Itinerary() {
 
         <ol className="flex flex-col gap-6">
           {days.map((day, i) => (
-            <DayCard key={day.id} day={day} round={i + 1} />
+            <DayCard key={day.id} day={day} round={i + 1} results={results} />
           ))}
         </ol>
       </div>
@@ -36,7 +38,7 @@ export function Itinerary() {
   )
 }
 
-function DayCard({ day, round }: { day: Day; round: number }) {
+function DayCard({ day, round, results }: { day: Day; round: number; results: Results }) {
   return (
     <li className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
       <div className="relative isolate flex min-h-44 flex-col justify-end gap-2 px-6 py-5 text-primary-foreground sm:min-h-56 sm:flex-row sm:items-end sm:justify-between">
@@ -67,14 +69,14 @@ function DayCard({ day, round }: { day: Day; round: number }) {
 
       <ol className="relative mx-6 my-6 border-l-2 border-border sm:mx-10 sm:my-8">
         {day.slots.map((slot) => (
-          <SlotItem key={slot.time} slot={slot} />
+          <SlotItem key={slot.time} slot={slot} dayId={day.id} results={results} />
         ))}
       </ol>
     </li>
   )
 }
 
-function SlotItem({ slot }: { slot: Slot }) {
+function SlotItem({ slot, dayId, results }: { slot: Slot; dayId: string; results: Results }) {
   return (
     <li className="relative flex flex-col gap-3 pb-7 pl-8 last:pb-0 sm:pl-10">
       <span
@@ -97,7 +99,13 @@ function SlotItem({ slot }: { slot: Slot }) {
 
       {slot.matches && (
         <ul className="mt-2 flex max-w-2xl flex-col gap-4">
-          {slot.matches.map((m, i) => (
+          {slot.matches.map((m, i) => {
+            const r = results[matchId(dayId, slot.time, i)]
+            const legendsIds = r?.legends ? [r.legends] : m.legendsIds
+            const eliteIds = r?.elite ? [r.elite] : m.eliteIds
+            const legendsLabel = r?.legends ? shortName(r.legends) : m.legends
+            const eliteLabel = r?.elite ? shortName(r.elite) : m.elite
+            return (
             <li key={`${m.tee}-${i}`} className="overflow-hidden rounded-md border border-border bg-background">
               <details className="group">
                 <summary className="cursor-pointer list-none p-4 transition-colors hover:bg-secondary/60 [&::-webkit-details-marker]:hidden">
@@ -118,12 +126,26 @@ function SlotItem({ slot }: { slot: Slot }) {
                     </span>
                   </p>
                   <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-                    <Side ids={m.legendsIds} label={m.legends} tone={teamTone.legends} />
+                    <Side ids={legendsIds} label={legendsLabel} tone={teamTone.legends} />
                     <span className="font-display text-sm font-semibold uppercase tracking-widest text-muted-foreground">
                       vs
                     </span>
-                    <Side ids={m.eliteIds} label={m.elite} tone={teamTone.elite} />
+                    <Side ids={eliteIds} label={eliteLabel} tone={teamTone.elite} />
                   </div>
+                  {r?.winner && (
+                    <p
+                      className={`mt-3 rounded-sm px-3 py-2 text-center font-display text-sm font-bold uppercase tracking-widest ${
+                        r.winner === 'halved'
+                          ? 'bg-muted text-foreground'
+                          : r.winner === 'elite'
+                            ? 'bg-accent text-accent-foreground'
+                            : 'bg-primary text-primary-foreground'
+                      }`}
+                    >
+                      {r.winner === 'halved' ? 'Halved' : `${teamName(r.winner)} win`}
+                      {r.score ? ` · ${r.score}` : ''}
+                    </p>
+                  )}
                 </summary>
                 <div className="border-t border-border bg-secondary/40 px-5 py-4">
                   <h5 className="mb-2 font-display text-sm font-semibold uppercase tracking-widest text-accent">
@@ -137,7 +159,8 @@ function SlotItem({ slot }: { slot: Slot }) {
                 </div>
               </details>
             </li>
-          ))}
+            )
+          })}
         </ul>
       )}
 
