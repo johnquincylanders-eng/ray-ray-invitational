@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { allMatches, getResults, storageConfigured, tally } from '@/lib/results'
+import { allMatches, getPasscode, getResults, storageConfigured, tally } from '@/lib/results'
 import { EVENT_NAME, teams } from '@/lib/weekend'
-import { isAdmin, saveAction } from './actions'
+import { createPasscodeAction, isAdmin, saveAction } from './actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,7 +18,7 @@ export default async function AdminPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
   const params = await searchParams
-  const [results, signedIn] = await Promise.all([getResults(), isAdmin()])
+  const [results, signedIn, passcode] = await Promise.all([getResults(), isAdmin(), getPasscode()])
   const { points } = tally(results)
   const matches = allMatches()
   const sessions = [...new Set(matches.map((m) => `${m.day} · ${m.session}`))]
@@ -47,10 +47,16 @@ export default async function AdminPage({
           redeploy.
         </p>
       )}
-      {!process.env.ADMIN_PASSCODE && (
-        <p className="rounded-sm border border-accent bg-accent/10 p-3 text-sm">
-          No passcode is set. In Vercel, add an environment variable named ADMIN_PASSCODE, then redeploy.
+      {params.created && (
+        <p className="rounded-sm bg-primary p-3 text-sm text-primary-foreground">
+          Passcode created. This phone is signed in for 30 days.
         </p>
+      )}
+      {params.error === 'short' && (
+        <p className="rounded-sm bg-accent p-3 text-sm text-accent-foreground">Use at least 4 characters.</p>
+      )}
+      {params.error === 'mismatch' && (
+        <p className="rounded-sm bg-accent p-3 text-sm text-accent-foreground">The two passcodes didn’t match. Try again.</p>
       )}
       {params.saved && <p className="rounded-sm bg-primary p-3 text-sm text-primary-foreground">Saved. The scoreboard is updated.</p>}
       {params.error === 'passcode' && (
@@ -60,6 +66,30 @@ export default async function AdminPage({
         <p className="rounded-sm bg-accent p-3 text-sm text-accent-foreground">Couldn’t reach the results storage. Try again.</p>
       )}
 
+      {storageConfigured() && !passcode && (
+        <form action={createPasscodeAction} className="flex flex-col gap-3 rounded-md border-2 border-primary bg-card p-4">
+          <h2 className="font-display text-2xl font-bold uppercase">Create a passcode</h2>
+          <p className="text-sm text-muted-foreground">
+            First-time setup. Pick the passcode you and Shane will use to post results.
+          </p>
+          <label className="flex flex-col gap-1 text-sm">
+            Passcode
+            <input name="passcode" type="password" autoComplete="new-password" required minLength={4} className={field} />
+          </label>
+          <label className="flex flex-col gap-1 text-sm">
+            Type it again
+            <input name="confirm" type="password" autoComplete="new-password" required minLength={4} className={field} />
+          </label>
+          <button
+            type="submit"
+            className="rounded-sm bg-primary px-6 py-3 font-display text-lg font-bold uppercase tracking-widest text-primary-foreground"
+          >
+            Create passcode
+          </button>
+        </form>
+      )}
+
+      {passcode && (
       <form action={saveAction} className="flex flex-col gap-8">
         {sessions.map((label) => (
           <fieldset key={label} className="flex flex-col gap-4">
@@ -143,6 +173,7 @@ export default async function AdminPage({
           </button>
         </div>
       </form>
+      )}
     </main>
   )
 }

@@ -59,6 +59,35 @@ export async function saveResults(results: Results) {
   if (!res.ok) throw new Error(`Could not save results (${res.status}).`)
 }
 
+const PASS_KEY = 'ray-ray-passcode'
+
+/** The admin passcode: the ADMIN_PASSCODE setting in Vercel if present, otherwise one created on /admin. */
+export async function getPasscode(): Promise<string | null> {
+  if (process.env.ADMIN_PASSCODE) return process.env.ADMIN_PASSCODE
+  const { url, token } = env()
+  if (!url || !token) return null
+  try {
+    const res = await fetch(`${url}/get/${PASS_KEY}`, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' })
+    if (!res.ok) return null
+    const body = (await res.json()) as { result: string | null }
+    return body.result || null
+  } catch {
+    return null
+  }
+}
+
+export async function setPasscode(passcode: string) {
+  const { url, token } = env()
+  if (!url || !token) throw new Error('Results storage is not connected yet.')
+  const res = await fetch(`${url}/set/${PASS_KEY}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: passcode,
+    cache: 'no-store',
+  })
+  if (!res.ok) throw new Error(`Could not save passcode (${res.status}).`)
+}
+
 /** Stable id for each match: day, session and position in that session. */
 export const matchId = (dayId: string, slotTime: string, index: number) =>
   `${dayId}-${slotTime.toLowerCase()}-${index + 1}`
