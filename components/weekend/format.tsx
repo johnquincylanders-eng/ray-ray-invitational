@@ -17,13 +17,13 @@ const formats = [
 
 export function Format() {
   return (
-    <section id="format" aria-labelledby="format-heading" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-      <div className="grid gap-12 md:grid-cols-[1fr_1.2fr] md:gap-16">
+    <section id="format" aria-labelledby="format-heading" className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+      <div className="grid gap-12 md:grid-cols-[1fr_1.2fr] md:gap-10">
         <div className="flex flex-col gap-6">
           <p className="font-display text-sm font-semibold uppercase tracking-[0.3em] text-accent">The format</p>
           <h2
             id="format-heading"
-            className="font-display text-5xl leading-none font-bold uppercase text-balance md:text-6xl"
+            className="font-display text-4xl leading-none font-bold uppercase text-balance md:text-5xl"
           >
             Every match is worth a point
           </h2>
@@ -31,7 +31,7 @@ export function Format() {
             Win your match, earn your team a point. Halve it and each side takes a half. {totalPoints}{' '}
             points across four sessions — the first team past the halfway mark takes home the Ray Ray.
           </p>
-          <ul className="flex flex-col gap-5 border-t border-border pt-6">
+          <ul className="flex flex-col gap-4 border-t border-border pt-5">
             {formats.map((f) => (
               <li key={f.name} className="flex flex-col gap-1">
                 <h3 className="font-display text-xl font-bold uppercase tracking-wide">{f.name}</h3>
@@ -60,22 +60,22 @@ export function Format() {
             <tbody>
               {sessions.map((s) => (
                 <tr key={`${s.day}-${s.time}`} className="border-t border-border">
-                  <th scope="row" className="px-5 py-4 font-display text-lg font-bold uppercase tracking-wide">
+                  <th scope="row" className="px-5 py-3 font-display text-lg font-bold uppercase tracking-wide">
                     {s.title}
                   </th>
-                  <td className="px-5 py-4 text-muted-foreground">
+                  <td className="px-5 py-3 text-muted-foreground">
                     {s.day} {s.time.toLowerCase()}
                   </td>
-                  <td className="px-5 py-4 text-right font-display text-2xl font-bold tabular-nums">{s.points}</td>
+                  <td className="px-5 py-3 text-right font-display text-2xl font-bold tabular-nums">{s.points}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
               <tr className="border-t-2 border-foreground bg-muted">
-                <th scope="row" colSpan={2} className="px-5 py-4 font-display text-lg font-bold uppercase tracking-wide">
+                <th scope="row" colSpan={2} className="px-5 py-3 font-display text-lg font-bold uppercase tracking-wide">
                   Total
                 </th>
-                <td className="px-5 py-4 text-right font-display text-2xl font-bold tabular-nums text-accent">
+                <td className="px-5 py-3 text-right font-display text-2xl font-bold tabular-nums text-accent">
                   {totalPoints}
                 </td>
               </tr>

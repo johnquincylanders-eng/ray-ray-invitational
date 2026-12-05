@@ -5,7 +5,7 @@ import { EVENT_NAME, formatHandicap, teamHandicap, teams } from '@/lib/weekend'
 
 export const metadata: Metadata = {
   title: `Meet the Players — ${EVENT_NAME}`,
-  description: 'The eight players, their handicaps, and the scouting reports for the Ray Ray Invitational.',
+  description: 'The eight players, their handicaps, and the scouting reports for the Ray Ray Cup.',
 }
 
 export default function PlayersPage() {

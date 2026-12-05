@@ -21,22 +21,22 @@ const venues = [
 
 export function Venues() {
   return (
-    <section id="venues" aria-labelledby="venues-heading" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-      <div className="flex flex-col gap-12">
+    <section id="venues" aria-labelledby="venues-heading" className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+      <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-4">
           <p className="font-display text-sm font-semibold uppercase tracking-[0.3em] text-accent">The venues</p>
           <h2
             id="venues-heading"
-            className="font-display text-5xl leading-none font-bold uppercase text-balance md:text-6xl"
+            className="font-display text-4xl leading-none font-bold uppercase text-balance md:text-5xl"
           >
             Marin to Sonoma
           </h2>
         </div>
 
-        <div className="grid gap-10 md:grid-cols-2 md:gap-6">
+        <div className="grid gap-8 md:grid-cols-2 md:gap-6">
           {venues.map((v) => (
-            <article key={v.name} className="flex flex-col gap-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-md border-b-4 border-primary">
+            <article key={v.name} className="flex flex-col gap-3">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-md border-b-4 border-primary">
                 <Image
                   src={v.image}
                   alt={v.alt}
@@ -46,7 +46,7 @@ export function Venues() {
                 />
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-display text-4xl font-bold uppercase">{v.name}</h3>
+                <h3 className="font-display text-3xl font-bold uppercase">{v.name}</h3>
                 <span className="font-display text-sm font-semibold uppercase tracking-widest text-accent">
                   {v.when}
                 </span>

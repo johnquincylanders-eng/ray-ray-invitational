@@ -5,12 +5,13 @@ import { formatHandicap, scouting, teamHandicap, teams, type Player, type Team }
 export function Rosters() {
   return (
     <section id="teams" aria-labelledby="teams-heading" className="bg-background">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 py-20 md:py-28">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 md:py-16">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-4">
           <p className="font-display text-sm font-semibold uppercase tracking-[0.3em] text-accent">The teams</p>
           <h2
             id="teams-heading"
-            className="font-display text-5xl leading-none font-bold uppercase text-balance md:text-6xl"
+            className="font-display text-4xl leading-none font-bold uppercase text-balance md:text-5xl"
           >
             Four a side
           </h2>
@@ -19,19 +20,19 @@ export function Rosters() {
             Tap a player for the scouting report.
           </p>
         </div>
+        <a
+          href="/players"
+          className="self-start shrink-0 rounded-sm bg-primary px-6 py-3 font-display text-base font-bold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-90 md:self-end"
+        >
+          Click to meet players
+        </a>
+        </div>
 
         <div className="grid items-start gap-6 md:grid-cols-2">
           {teams.map((team) => (
             <TeamRoster key={team.id} team={team} />
           ))}
         </div>
-
-        <a
-          href="/players"
-          className="self-start rounded-sm bg-primary px-6 py-3 font-display text-base font-bold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-90"
-        >
-          Meet the players
-        </a>
       </div>
     </section>
   )

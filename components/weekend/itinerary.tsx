@@ -7,12 +7,12 @@ const teamTone = Object.fromEntries(teams.map((t) => [t.id, t.tone])) as Record<
 export function Itinerary() {
   return (
     <section id="itinerary" aria-labelledby="itinerary-heading" className="border-y border-border bg-secondary">
-      <div className="mx-auto flex max-w-5xl flex-col gap-12 px-6 py-20 md:py-28">
+      <div className="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-12 md:py-16">
         <div className="flex flex-col gap-4">
           <p className="font-display text-sm font-semibold uppercase tracking-[0.3em] text-accent">Itinerary</p>
           <h2
             id="itinerary-heading"
-            className="font-display text-5xl leading-none font-bold uppercase text-balance md:text-6xl"
+            className="font-display text-4xl leading-none font-bold uppercase text-balance md:text-5xl"
           >
             Three days, let’s ride
           </h2>
@@ -26,7 +26,7 @@ export function Itinerary() {
           </p>
         </div>
 
-        <ol className="flex flex-col gap-10">
+        <ol className="flex flex-col gap-6">
           {days.map((day, i) => (
             <DayCard key={day.id} day={day} round={i + 1} />
           ))}
@@ -39,7 +39,7 @@ export function Itinerary() {
 function DayCard({ day, round }: { day: Day; round: number }) {
   return (
     <li className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
-      <div className="relative isolate flex min-h-64 flex-col justify-end gap-2 px-6 py-5 text-primary-foreground sm:min-h-80 sm:flex-row sm:items-end sm:justify-between">
+      <div className="relative isolate flex min-h-44 flex-col justify-end gap-2 px-6 py-5 text-primary-foreground sm:min-h-56 sm:flex-row sm:items-end sm:justify-between">
         <Image
           src={day.image.src}
           alt={day.image.alt}
@@ -65,7 +65,7 @@ function DayCard({ day, round }: { day: Day; round: number }) {
         </p>
       </div>
 
-      <ol className="relative mx-6 my-8 border-l-2 border-border sm:mx-10 sm:my-10">
+      <ol className="relative mx-6 my-6 border-l-2 border-border sm:mx-10 sm:my-8">
         {day.slots.map((slot) => (
           <SlotItem key={slot.time} slot={slot} />
         ))}
@@ -76,7 +76,7 @@ function DayCard({ day, round }: { day: Day; round: number }) {
 
 function SlotItem({ slot }: { slot: Slot }) {
   return (
-    <li className="relative flex flex-col gap-3 pb-10 pl-8 last:pb-0 sm:pl-10">
+    <li className="relative flex flex-col gap-3 pb-7 pl-8 last:pb-0 sm:pl-10">
       <span
         className="absolute top-1.5 -left-[9px] size-4 rounded-full border-4 border-card bg-accent"
         aria-hidden="true"
@@ -92,7 +92,7 @@ function SlotItem({ slot }: { slot: Slot }) {
           </span>
         ) : null}
       </div>
-      <h4 className="font-display text-3xl font-bold uppercase leading-tight">{slot.title}</h4>
+      <h4 className="font-display text-2xl font-bold uppercase leading-tight">{slot.title}</h4>
       <p className="max-w-2xl leading-relaxed text-muted-foreground">{slot.detail}</p>
 
       {slot.matches && (
@@ -115,12 +115,12 @@ function SlotItem({ slot }: { slot: Slot }) {
       )}
 
       {slot.image && (
-        <div className="relative mt-2 aspect-[16/9] max-w-2xl overflow-hidden rounded-md border border-border">
+        <div className="relative mt-2 aspect-[16/9] max-w-xl overflow-hidden rounded-md border border-border">
           <Image
             src={slot.image.src}
             alt={slot.image.alt}
             fill
-            sizes="(min-width: 768px) 672px, 100vw"
+            sizes="(min-width: 768px) 576px, 100vw"
             className="object-cover"
             style={{ objectPosition: slot.image.position }}
           />

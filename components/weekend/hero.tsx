@@ -46,16 +46,16 @@ export function Hero() {
         <span className="tabular-nums">2027</span>
       </nav>
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-6 pt-12 pb-20 md:pt-24 md:pb-28">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 pt-8 pb-12 md:pt-16 md:pb-16">
         <div className="rise flex flex-col gap-6">
           <p className="font-display text-base font-semibold uppercase tracking-[0.3em] text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
             A 40th birthday golf weekend
           </p>
-          <h1 className="font-display text-6xl leading-none font-bold uppercase text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-8xl md:text-9xl">
-            The Ray Ray Invitational
+          <h1 className="font-display text-6xl leading-none font-bold uppercase text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-7xl md:text-8xl">
+            The Ray Ray Cup
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-pretty text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
-            Eight players. Two teams. Three days of grinding. Welcome to The Ray Ray Invitational.
+            Eight players. Two teams. Three days of grinding. Welcome to The Ray Ray Cup.
             April 23–25, 2027.
           </p>
         </div>
@@ -112,12 +112,12 @@ function TeamPanel({ team }: { team: Team }) {
   return (
     <div className="flex flex-col">
       <div className={`h-2 ${bar}`} aria-hidden="true" />
-      <div className="flex flex-col items-center gap-2 px-3 py-6 text-center sm:py-8">
+      <div className="flex flex-col items-center gap-2 px-3 py-5 text-center sm:py-6">
         <TeamLogos team={team} height={36} />
         <span className={`font-display text-base font-bold uppercase leading-tight tracking-wider text-balance sm:text-2xl ${text}`}>
           {team.name}
         </span>
-        <span className="font-display text-6xl font-bold tabular-nums sm:text-8xl">0</span>
+        <span className="font-display text-5xl font-bold tabular-nums sm:text-7xl">0</span>
         {captain && <span className="text-sm text-muted-foreground">Captain {captain.name}</span>}
       </div>
     </div>

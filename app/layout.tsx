@@ -15,7 +15,7 @@ const sourceSerif = Source_Serif_4({
 })
 
 export const metadata: Metadata = {
-  title: 'The Ray Ray Invitational — Meadow Club & Mayacama, April 23–25, 2027',
+  title: 'The Ray Ray Cup — Meadow Club & Mayacama, April 23–25, 2027',
   description:
     'A 40th birthday golf weekend. Three days of match play at Meadow Club and Mayacama, April 23–25, 2027.',
   generator: 'v0.app',

@@ -38,7 +38,7 @@ export type Team = {
   players: Player[]
 }
 
-export const EVENT_NAME = 'The Ray Ray Invitational'
+export const EVENT_NAME = 'The Ray Ray Cup'
 
 export const teams: Team[] = [
   {
@@ -320,7 +320,7 @@ export const days: Day[] = [
     date: 'April 25',
     venue: 'Mayacama',
     theme: 'Final day',
-    image: { src: '/images/day-sunday-oak.jpg', alt: 'A lone oak beside a Mayacama green in golden evening light, with tall grass in the foreground', position: '50% 55%' },
+    image: { src: '/images/day-sunday-hole2.jpg', alt: 'A Mayacama green ringed by small bunkers below oak-covered hills under a blue sky', position: '50% 55%' },
     slots: [
       {
         time: 'Morning',
