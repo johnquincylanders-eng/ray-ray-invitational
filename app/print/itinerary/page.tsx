@@ -43,8 +43,8 @@ export default function PrintItinerary() {
                   <span className="font-display text-base font-bold uppercase leading-tight">{slot.title}</span>
                   {slot.matches && (
                     <ul className="mt-1 flex flex-col gap-1.5 text-[13px] leading-tight">
-                      {slot.matches.map((m) => (
-                        <li key={m.tee}>
+                      {slot.matches.map((m, i) => (
+                        <li key={`${m.tee}-${i}`}>
                           <span className="font-semibold text-accent">{m.tee}</span>
                           <br />
                           <span className="font-semibold text-primary">{m.legends}</span>

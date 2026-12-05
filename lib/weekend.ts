@@ -3,7 +3,7 @@ export type Slot = {
   title: string
   detail: string
   clock?: string
-  matches?: { tee: string; legends: string; elite: string; legendsIds: string[]; eliteIds: string[]; preview?: string }[]
+  matches?: { tee: string; legends: string; elite: string; legendsIds: string[]; eliteIds: string[] }[]
   image?: { src: string; alt: string; position?: string }
   points?: number
 }
@@ -89,7 +89,7 @@ export const teams: Team[] = [
     players: [
       {
         slug: 'johnny-boynton',
-        nickname: 'Three Sleeves / JoNoobz',
+        nickname: 'Three Sleeves',
         name: 'Johnny Boynton',
         handicap: 17.7,
         captain: true,
@@ -257,15 +257,11 @@ export const days: Day[] = [
     slots: [
       {
         time: 'Morning',
-        title: 'Meadow Club Fourball',
+        title: 'Fourball',
         detail: 'Two matches. Best ball of each pair counts on every hole.',
         matches: [
-          { tee: '9:00 AM', legends: 'Benny & Dylan', elite: 'Johnny & K Ros', legendsIds: ['ben-green', 'dylan-green'], eliteIds: ['johnny-boynton', 'kyle-roslyn'],
-            preview: '',
-          },
-          { tee: '9:10 AM', legends: 'John & Phil', elite: 'Shane & Balshi', legendsIds: ['john-landers', 'phil-heyneker'], eliteIds: ['shane-gilroy', 'andrew-balshi'],
-            preview: '',
-          },
+          { tee: '9:00 AM', legends: 'Benny & Dylan', elite: 'Johnny & K Ros', legendsIds: ['ben-green', 'dylan-green'], eliteIds: ['johnny-boynton', 'kyle-roslyn'] },
+          { tee: '9:10 AM', legends: 'John & Phil', elite: 'Shane & Balshi', legendsIds: ['john-landers', 'phil-heyneker'], eliteIds: ['shane-gilroy', 'andrew-balshi'] },
         ],
         points: 2,
       },
@@ -293,12 +289,8 @@ export const days: Day[] = [
         title: 'Fourball',
         detail: 'Two matches. Same format, new pairings.',
         matches: [
-          { tee: '8:00 AM', legends: 'DG & John', elite: 'Shane & K Ros', legendsIds: ['dylan-green', 'john-landers'], eliteIds: ['shane-gilroy', 'kyle-roslyn'],
-            preview: '',
-          },
-          { tee: '8:10 AM', legends: 'Phil & Benny', elite: 'Balshi & Johnny', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['andrew-balshi', 'johnny-boynton'],
-            preview: '',
-          },
+          { tee: '8:00 AM', legends: 'DG & John', elite: 'Shane & K Ros', legendsIds: ['dylan-green', 'john-landers'], eliteIds: ['shane-gilroy', 'kyle-roslyn'] },
+          { tee: '8:10 AM', legends: 'Phil & Benny', elite: 'Balshi & Johnny', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['andrew-balshi', 'johnny-boynton'] },
         ],
         points: 2,
       },
@@ -308,12 +300,8 @@ export const days: Day[] = [
         title: '2-Man Scramble',
         detail: 'Two matches. Both hit, pick the best, play from there.',
         matches: [
-          { tee: '1:30 PM', legends: 'Benny & John', elite: 'Balshi & K Ros', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['andrew-balshi', 'kyle-roslyn'],
-            preview: '',
-          },
-          { tee: '1:40 PM', legends: 'Phil & DG', elite: 'Johnny & Shane', legendsIds: ['phil-heyneker', 'dylan-green'], eliteIds: ['johnny-boynton', 'shane-gilroy'],
-            preview: '',
-          },
+          { tee: '1:30 PM', legends: 'Benny & John', elite: 'Balshi & K Ros', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['andrew-balshi', 'kyle-roslyn'] },
+          { tee: '1:40 PM', legends: 'Phil & DG', elite: 'Johnny & Shane', legendsIds: ['phil-heyneker', 'dylan-green'], eliteIds: ['johnny-boynton', 'shane-gilroy'] },
         ],
         points: 2,
       },
@@ -337,8 +325,13 @@ export const days: Day[] = [
       {
         time: 'Morning',
         title: 'Singles',
-        clock: '8:30 & 8:40 AM',
         detail: 'Four matches, everyone plays one on one. Matchups set by the captains on Saturday night.',
+        matches: [
+          { tee: '8:30 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
+          { tee: '8:30 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
+          { tee: '8:40 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
+          { tee: '8:40 AM', legends: 'TBD', elite: 'TBD', legendsIds: [], eliteIds: [] },
+        ],
         points: 4,
       },
       {

@@ -1,7 +1,8 @@
 import Image from 'next/image'
-import { days, teams, type Day, type Slot } from '@/lib/weekend'
+import { days, teams, type Day, type Slot, type Team } from '@/lib/weekend'
 
 const lookup = Object.fromEntries(teams.flatMap((t) => t.players.map((p) => [p.slug, { player: p, team: t }])))
+const teamTone = Object.fromEntries(teams.map((t) => [t.id, t.tone])) as Record<Team['id'], Team['tone']>
 
 export function Itinerary() {
   return (
@@ -13,7 +14,7 @@ export function Itinerary() {
             id="itinerary-heading"
             className="font-display text-5xl leading-none font-bold uppercase text-balance md:text-6xl"
           >
-            Three days, front to back
+            Three days, let’s ride
           </h2>
           <p className="flex flex-wrap gap-x-6 gap-y-2 font-display text-sm font-semibold uppercase tracking-widest">
             <a href="/print/itinerary" className="text-accent underline underline-offset-4">
@@ -96,45 +97,18 @@ function SlotItem({ slot }: { slot: Slot }) {
 
       {slot.matches && (
         <ul className="mt-2 flex max-w-2xl flex-col gap-4">
-          {slot.matches.map((m) => (
-            <li key={m.tee} className="overflow-hidden rounded-md border border-border bg-background">
-              <details className="group">
-                <summary className="cursor-pointer list-none p-4 transition-colors hover:bg-secondary/60 [&::-webkit-details-marker]:hidden">
-                  <p className="mb-3 flex items-center justify-between font-display text-xs font-semibold uppercase tracking-widest text-accent">
-                    <span>Tee time · {m.tee}</span>
-                    <span className="flex items-center gap-1 text-muted-foreground">
-                      Match preview
-                      <svg
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        className="size-4 transition-transform group-open:rotate-180"
-                        aria-hidden="true"
-                      >
-                        <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                  </p>
-                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-                    <Side ids={m.legendsIds} label={m.legends} />
-                    <span className="font-display text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-                      vs
-                    </span>
-                    <Side ids={m.eliteIds} label={m.elite} />
-                  </div>
-                </summary>
-                <div className="border-t border-border bg-secondary/40 px-5 py-4">
-                  <h5 className="mb-2 font-display text-sm font-semibold uppercase tracking-widest text-accent">
-                    Match preview
-                  </h5>
-                  {m.preview ? (
-                    <p className="leading-relaxed text-pretty">{m.preview}</p>
-                  ) : (
-                    <p className="text-sm italic text-muted-foreground">Preview coming soon.</p>
-                  )}
-                </div>
-              </details>
+          {slot.matches.map((m, i) => (
+            <li key={`${m.tee}-${i}`} className="rounded-md border border-border bg-background p-4">
+              <p className="mb-3 font-display text-xs font-semibold uppercase tracking-widest text-accent">
+                Tee time · {m.tee}
+              </p>
+              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                <Side ids={m.legendsIds} label={m.legends} tone={teamTone.legends} />
+                <span className="font-display text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+                  vs
+                </span>
+                <Side ids={m.eliteIds} label={m.elite} tone={teamTone.elite} />
+              </div>
             </li>
           ))}
         </ul>
@@ -156,13 +130,22 @@ function SlotItem({ slot }: { slot: Slot }) {
   )
 }
 
-function Side({ ids, label }: { ids: string[]; label: string }) {
-  const tone = lookup[ids[0]].team.tone
+function Side({ ids, label, tone }: { ids: string[]; label: string; tone: Team['tone'] }) {
   const ring = tone === 'accent' ? 'ring-accent' : 'ring-primary'
   const text = tone === 'accent' ? 'text-accent' : 'text-primary'
   return (
     <div className="flex flex-col items-center gap-2 text-center">
       <div className="flex -space-x-3">
+        {ids.length === 0 && (
+          <span
+            className={`flex size-14 items-center justify-center rounded-full bg-muted ring-2 ${ring} sm:size-16`}
+            aria-label="Player to be decided"
+          >
+            <span className={`font-display text-3xl font-bold ${text}`} aria-hidden="true">
+              ?
+            </span>
+          </span>
+        )}
         {ids.map((id) => {
           const { player } = lookup[id]
           return (

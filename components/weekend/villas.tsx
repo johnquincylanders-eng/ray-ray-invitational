@@ -16,7 +16,7 @@ export function Villas() {
           The villas
         </h2>
         <p className="max-w-2xl leading-relaxed text-pretty text-muted-foreground">
-          Two three-bedroom villas at Mayacama, each sleeping four, for the whole weekend.
+          Two four-bedroom villas at Mayacama for the whole weekend, so every player gets a room of his own.
         </p>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
