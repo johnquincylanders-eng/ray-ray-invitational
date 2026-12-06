@@ -173,7 +173,7 @@ export const scouting: Record<string, Scouting> = {
       "3-iron has lob wedge ball flight",
       "Dirty European"
     ],
-    "proComp": "Sergio García",
+    "proComp": "Shane Lowry",
     "turtle": ""
   },
   "kyle-roslyn": {
