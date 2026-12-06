@@ -26,7 +26,7 @@ export function Hero({ results }: { results: Results }) {
         aria-label="Sections"
         className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 font-display text-sm font-semibold uppercase tracking-widest"
       >
-        <span>{EVENT_NAME}</span>
+        <span>The Ray Ray Invitational</span>
         <ul className="hidden gap-8 md:flex">
           {[
             ['#teams', 'Teams'],

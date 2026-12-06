@@ -136,9 +136,9 @@ export type Scouting = { strengths: string[]; weaknesses: string[]; proComp: str
 export const scouting: Record<string, Scouting> = {
   "ben-green": {
     "strengths": [
-      "Confidence: believes he can beat ANYONE. Truly doesn’t understand how he isn’t a scratch",
+      "Confidence: believes he can beat ANYONE. Genuinely doesn’t understand how he isn’t a scratch",
       "Recently married, so still has consistent sex",
-      "Has never seen a transfusion he didn’t let go to waste"
+      "Has never seen a transfusion he didn’t like"
     ],
     "weaknesses": [
       "Absolute headcase",
@@ -166,12 +166,12 @@ export const scouting: Record<string, Scouting> = {
     "strengths": [
       "Proven horserace winner",
       "His liver: alcohol doesn’t affect him",
-      "Great vibes on the golf course"
+      "Elite vibes on the golf course"
     ],
     "weaknesses": [
-      "Dirty European",
-      "3-iron looks like a lob wedge",
-      "Heyneker temper (generational family issue)"
+      "The Heyneker Temper (generational family issue)",
+      "3-iron has lob wedge ball flight",
+      "Dirty European"
     ],
     "proComp": "Sergio García",
     "turtle": ""
@@ -207,11 +207,11 @@ export const scouting: Record<string, Scouting> = {
     "strengths": [
       "Birthday boy vibes: clear eyes, full heart, can’t lose",
       "Home cookin’: no one has played more rounds at Meadow and Mayacama",
-      "LABBY: do NOT let LABBY get hot…"
+      "THE LABBY: do NOT let THE LABBY get hot…"
     ],
     "weaknesses": [
       "Health (back, neck, shoulder, vagina, migraines, etc.)",
-      "Sand game: auto double bogey",
+      "Has the sandgame of a 30 Handicap",
       "Manhattans"
     ],
     "proComp": "Tiger Woods",
@@ -225,8 +225,8 @@ export const scouting: Record<string, Scouting> = {
     ],
     "weaknesses": [
       "Plays a Cobra driver (that just cannot be happening)",
-      "Shallow swing: Brewski loves hossle rockets",
-      "Over/under for disagreements with his caddy is set at 30"
+      "Shallow swing - Not if, but when do the Hossle Rockets come out",
+      "Relationship with Caddies - Brewski and Caddies do not see eye to eye"
     ],
     "proComp": "Miguel Ángel Jiménez",
     "turtle": ""
@@ -317,7 +317,7 @@ export const days: Day[] = [
         time: 'Evening',
         title: 'Wine Cave Dinner',
         clock: '7:00 PM',
-        detail: 'Standings update heading into Sunday.',
+        detail: 'Standings update heading into Sunday. Captains select Sunday matchups.',
         image: { src: '/images/wine-cave.jpg', alt: 'The Mayacama wine cave entrance lit at dusk, set for dinner', position: '50% 100%' },
       },
     ],
@@ -350,8 +350,8 @@ export const days: Day[] = [
       },
       {
         time: 'Afternoon',
-        title: 'Trophy & Awards',
-        detail: 'The Ray Ray trophy is lifted. Awards, then goodbyes.',
+        title: 'Trophy Ceremony',
+        detail: 'The Ray Ray Cup is lifted. Awards, then goodbyes.',
       },
     ],
   },
