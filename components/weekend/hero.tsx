@@ -18,7 +18,7 @@ export function Hero({ results }: { results: Results }) {
         priority
         unoptimized
         sizes="100vw"
-        className="-z-20 object-cover object-[50%_85%]"
+        className="-z-20 origin-bottom scale-[1.2] object-cover object-[50%_100%]"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-primary/20 via-primary/25 to-primary/90" aria-hidden="true" />
 
