@@ -18,7 +18,7 @@ export function Rosters() {
             Four a side
           </h2>
           <p className="max-w-xl leading-relaxed text-pretty text-muted-foreground">
-            The home side from Marin against the visitors from out east. Eight players, two captains, one trophy.
+            Four bald guys against four full heads of hair. Eight players, two captains, one trophy.
             Tap a player for the scouting report.
           </p>
         </div>

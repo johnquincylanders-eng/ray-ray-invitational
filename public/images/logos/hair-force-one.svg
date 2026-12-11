@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" width="160" height="80" role="img" aria-label="Hair Force One logo">
+  <g fill="#8b2a35">
+    <path d="M60 36 C44 24 24 20 2 22 C14 27 24 30 32 32 C20 33 10 36 4 40 C18 41 30 41 40 41 C30 45 22 49 18 54 C34 53 48 48 60 44 Z"/>
+    <path d="M100 36 C116 24 136 20 158 22 C146 27 136 30 128 32 C140 33 150 36 156 40 C142 41 130 41 120 41 C130 45 138 49 142 54 C126 53 112 48 100 44 Z"/>
+  </g>
+  <circle cx="80" cy="40" r="25" fill="#8b2a35"/>
+  <circle cx="80" cy="40" r="20.5" fill="none" stroke="#f4f1e8" stroke-width="1.6"/>
+  <path d="M62 52 C58 38 64 26 78 22 C90 19 102 23 104 33 C99 29 92 29 88 32 C96 34 100 40 98 47 C94 41 87 38 80 40 C85 43 87 48 85 53 C80 47 72 45 66 50 Z" fill="#f4f1e8"/>
+  <g fill="none" stroke="#8b2a35" stroke-width="1.6" stroke-linecap="round">
+    <path d="M68 44 C68 34 76 27 88 27"/>
+    <path d="M74 46 C75 39 81 34 90 34"/>
+  </g>
+</svg>

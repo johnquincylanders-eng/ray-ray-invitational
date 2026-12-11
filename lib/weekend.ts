@@ -43,9 +43,9 @@ export const EVENT_NAME = 'The Ray Ray Cup'
 export const teams: Team[] = [
   {
     id: 'legends',
-    name: 'Meadow Club Legends',
+    name: 'Bald Eagles',
     tone: 'primary',
-    logos: [{ src: '/images/logos/meadow-club.png', alt: 'Meadow Club logo' }],
+    logos: [{ src: '/images/logos/bald-eagles-face.png', alt: 'Bald Eagles logo' }],
     players: [
       { slug: 'john-landers', name: 'John Landers', handicap: 0.3, captain: true, nickname: 'Ray Ray', photo: '/images/players/john-landers.jpg', photoFocus: '45% 30%', bullets: [] },
       {
@@ -58,12 +58,12 @@ export const teams: Team[] = [
         bullets: [],
       },
       {
-        slug: 'dylan-green',
-        nickname: 'DG',
-        name: 'Dylan Green',
-        handicap: 8.3,
-        photo: '/images/players/dylan-green.jpg',
-        photoFocus: '30% 38%',
+        slug: 'andrew-balshi',
+        nickname: 'Brewski',
+        name: 'Andrew Balshi',
+        handicap: 0.6,
+        photo: '/images/players/andrew-balshi.jpg',
+        photoFocus: '40% 24%',
         bullets: [],
       },
       {
@@ -79,13 +79,9 @@ export const teams: Team[] = [
   },
   {
     id: 'elite',
-    name: 'East Coast Elite',
+    name: 'Hair Force One',
     tone: 'accent',
-    logos: [
-      { src: '/images/logos/lehigh.png', alt: 'Lehigh logo' },
-      { src: '/images/logos/bucknell.png', alt: 'Bucknell logo' },
-      { src: '/images/logos/middlebury.png', alt: 'Middlebury logo' },
-    ],
+    logos: [{ src: '/images/logos/hair-force-one-face.png', alt: 'Hair Force One logo' }],
     players: [
       {
         slug: 'johnny-boynton',
@@ -107,12 +103,12 @@ export const teams: Team[] = [
         bullets: [],
       },
       {
-        slug: 'andrew-balshi',
-        nickname: 'Brewski',
-        name: 'Andrew Balshi',
-        handicap: 0.6,
-        photo: '/images/players/andrew-balshi.jpg',
-        photoFocus: '40% 24%',
+        slug: 'dylan-green',
+        nickname: 'DG',
+        name: 'Dylan Green',
+        handicap: 8.3,
+        photo: '/images/players/dylan-green.jpg',
+        photoFocus: '30% 38%',
         bullets: [],
       },
       {
@@ -268,8 +264,8 @@ export const days: Day[] = [
         title: 'Fourball',
         detail: 'Two matches. Best ball of each pair counts on every hole.',
         matches: [
-          { tee: '9:00 AM', legends: 'Benny & Dylan', elite: 'Johnny & K Ros', legendsIds: ['ben-green', 'dylan-green'], eliteIds: ['johnny-boynton', 'kyle-roslyn'], preview: '' },
-          { tee: '9:10 AM', legends: 'John & Phil', elite: 'Shane & Balshi', legendsIds: ['john-landers', 'phil-heyneker'], eliteIds: ['shane-gilroy', 'andrew-balshi'], preview: '' },
+          { tee: '9:00 AM', legends: 'Benny & Balshi', elite: 'Johnny & K Ros', legendsIds: ['ben-green', 'andrew-balshi'], eliteIds: ['johnny-boynton', 'kyle-roslyn'], preview: '' },
+          { tee: '9:10 AM', legends: 'John & Phil', elite: 'Shane & DG', legendsIds: ['john-landers', 'phil-heyneker'], eliteIds: ['shane-gilroy', 'dylan-green'], preview: '' },
         ],
         points: 2,
       },
@@ -297,8 +293,8 @@ export const days: Day[] = [
         title: 'Fourball',
         detail: 'Two matches. Same format, new pairings.',
         matches: [
-          { tee: '8:00 AM', legends: 'Phil & Benny', elite: 'Balshi & Johnny', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['andrew-balshi', 'johnny-boynton'], preview: '' },
-          { tee: '8:10 AM', legends: 'DG & John', elite: 'Shane & K Ros', legendsIds: ['dylan-green', 'john-landers'], eliteIds: ['shane-gilroy', 'kyle-roslyn'], preview: '' },
+          { tee: '8:00 AM', legends: 'Phil & Benny', elite: 'DG & Johnny', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['dylan-green', 'johnny-boynton'], preview: '' },
+          { tee: '8:10 AM', legends: 'Balshi & John', elite: 'Shane & K Ros', legendsIds: ['andrew-balshi', 'john-landers'], eliteIds: ['shane-gilroy', 'kyle-roslyn'], preview: '' },
         ],
         points: 2,
       },
@@ -308,8 +304,8 @@ export const days: Day[] = [
         title: '2-Man Scramble',
         detail: 'Two matches. Both hit, pick the best, play from there.',
         matches: [
-          { tee: '1:30 PM', legends: 'Benny & John', elite: 'Balshi & K Ros', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['andrew-balshi', 'kyle-roslyn'], preview: '' },
-          { tee: '1:40 PM', legends: 'Phil & DG', elite: 'Johnny & Shane', legendsIds: ['phil-heyneker', 'dylan-green'], eliteIds: ['johnny-boynton', 'shane-gilroy'], preview: '' },
+          { tee: '1:30 PM', legends: 'Benny & John', elite: 'DG & K Ros', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['dylan-green', 'kyle-roslyn'], preview: '' },
+          { tee: '1:40 PM', legends: 'Phil & Balshi', elite: 'Johnny & Shane', legendsIds: ['phil-heyneker', 'andrew-balshi'], eliteIds: ['johnny-boynton', 'shane-gilroy'], preview: '' },
         ],
         points: 2,
       },
