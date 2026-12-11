@@ -26,7 +26,7 @@ export function Hero({ results }: { results: Results }) {
         aria-label="Sections"
         className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 font-display text-sm font-semibold uppercase tracking-widest"
       >
-        <span>The Ray Ray Invitational</span>
+        <span>{EVENT_NAME}</span>
         <ul className="hidden gap-8 md:flex">
           {[
             ['#teams', 'Teams'],
@@ -53,10 +53,10 @@ export function Hero({ results }: { results: Results }) {
             A 40th birthday golf weekend
           </p>
           <h1 className="font-display text-6xl leading-none font-bold uppercase text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-7xl md:text-8xl">
-            The Ray Ray Invitational
+            The Ray Ray Cup
           </h1>
           <p className="max-w-xl text-lg leading-relaxed text-pretty text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
-            Eight players. Two teams. Three days of grinding. Welcome to The Ray Ray Invitational.
+            Eight players. Two teams. Three days of grinding. Welcome to The Ray Ray Cup.
             April 23–25, 2027.
           </p>
         </div>

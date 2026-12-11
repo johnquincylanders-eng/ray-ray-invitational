@@ -365,3 +365,21 @@ export const sessions = days.flatMap((day) =>
 
 export const totalPoints = sessions.reduce((sum, s) => sum + s.points, 0)
 export const pointsToWin = totalPoints / 2 + 0.5
+
+/** The Commissioner: neutral official of the weekend, on neither team. */
+export const commissioner = {
+  name: 'Turtle',
+  title: 'Commissioner',
+  image: '/images/turtle.jpg',
+  strengths: [
+    'Aloha vibes',
+    'Wine Cellar is Elite',
+    'Has had 4 Hole-in-Ones (including 7th at Pebble)',
+  ],
+  weaknesses: [
+    'The Double-Hit Putting Stroke (it makes grown men cry)',
+    'Integrity - 100% willing to accept bribes as Commissioner',
+    'He is a huge hump',
+  ],
+  proComp: 'Freddy Couples',
+}

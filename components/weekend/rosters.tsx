@@ -1,7 +1,8 @@
 import { Headshot } from './headshot'
 import { TeamLogos } from './team-logos'
 import { TurtleTake } from './turtle-take'
-import { formatHandicap, scouting, teamHandicap, teams, type Player, type Team } from '@/lib/weekend'
+import Image from 'next/image'
+import { commissioner, formatHandicap, scouting, teamHandicap, teams, type Player, type Team } from '@/lib/weekend'
 
 export function Rosters() {
   return (
@@ -34,6 +35,8 @@ export function Rosters() {
             <TeamRoster key={team.id} team={team} />
           ))}
         </div>
+
+        <CommissionerCard />
       </div>
     </section>
   )
@@ -157,5 +160,71 @@ function PlayerRow({ player, team, index }: { player: Player; team: Team; index:
         </div>
       </details>
     </li>
+  )
+}
+
+function CommissionerCard() {
+  const c = commissioner
+  return (
+    <article
+      aria-labelledby="commissioner-heading"
+      className="overflow-hidden rounded-lg border-2 border-foreground bg-card text-card-foreground"
+    >
+      <details className="group">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center gap-4 bg-foreground px-6 py-4 text-background transition-opacity hover:opacity-95 [&::-webkit-details-marker]:hidden">
+          <span className="relative size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-background/60">
+            <Image src={c.image} alt={c.name} fill sizes="56px" className="object-cover" />
+          </span>
+          <span className="flex flex-1 flex-col">
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.3em] opacity-80">
+              The {c.title}
+            </span>
+            <h3 id="commissioner-heading" className="font-display text-3xl font-bold uppercase leading-tight">
+              {c.name}
+            </h3>
+          </span>
+          <span className="rounded-sm border border-background/60 px-2 py-1 font-display text-xs font-bold uppercase tracking-widest">
+            Neutral · All rulings final
+          </span>
+          <svg
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="size-5 shrink-0 transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          >
+            <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </summary>
+
+        <div className="flex flex-col gap-4 px-6 py-5">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {(
+              [
+                ['Key strengths', c.strengths],
+                ['Weaknesses', c.weaknesses],
+              ] as const
+            ).map(([label, items]) => (
+              <div key={label} className="flex flex-col gap-2">
+                <h4 className="font-display text-sm font-semibold uppercase tracking-widest text-foreground">{label}</h4>
+                <ul className="flex flex-col gap-2 text-sm leading-relaxed text-pretty text-muted-foreground">
+                  {items.map((item) => (
+                    <li key={item} className="flex gap-3">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-foreground" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="border-t border-border pt-3 text-sm">
+            <span className="font-display text-sm font-semibold uppercase tracking-widest text-foreground">Pro comp </span>
+            <span className="font-semibold">{c.proComp}</span>
+          </p>
+        </div>
+      </details>
+    </article>
   )
 }
