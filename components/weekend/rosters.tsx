@@ -30,7 +30,7 @@ export function Rosters() {
         </a>
         </div>
 
-        <div className="grid items-start gap-6 md:grid-cols-2">
+        <div className="grid items-stretch gap-6 md:grid-cols-2">
           {teams.map((team) => (
             <TeamRoster key={team.id} team={team} />
           ))}
@@ -48,9 +48,9 @@ function TeamRoster({ team }: { team: Team }) {
   return (
     <article
       aria-labelledby={`${team.id}-heading`}
-      className="overflow-hidden rounded-lg border border-border bg-card text-card-foreground"
+      className="flex flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground"
     >
-      <header className={`flex items-center justify-between px-6 py-4 ${bar}`}>
+      <header className={`flex min-h-24 items-center justify-between gap-4 px-6 py-4 ${bar}`}>
         <div className="flex flex-wrap items-center gap-3">
           <TeamLogos team={team} height={32} />
           <h3 id={`${team.id}-heading`} className="font-display text-2xl font-bold uppercase tracking-wider">
@@ -68,7 +68,7 @@ function TeamRoster({ team }: { team: Team }) {
         <span className="pr-9">Index</span>
       </div>
 
-      <ol className="flex flex-col">
+      <ol className="flex flex-1 flex-col">
         {team.players.map((player, index) => (
           <PlayerRow key={player.slug} player={player} team={team} index={index} />
         ))}
@@ -168,57 +168,54 @@ function CommissionerCard() {
   return (
     <article
       aria-labelledby="commissioner-heading"
-      className="overflow-hidden rounded-lg border-2 border-foreground bg-card text-card-foreground"
+      className="mx-auto w-full max-w-sm overflow-hidden rounded-lg border-2 border-foreground bg-card text-card-foreground"
     >
       <details className="group">
-        <summary className="flex cursor-pointer list-none flex-wrap items-center gap-4 bg-foreground px-6 py-4 text-background transition-opacity hover:opacity-95 [&::-webkit-details-marker]:hidden">
-          <span className="relative size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-background/60">
-            <Image src={c.image} alt={c.name} fill sizes="56px" className="object-cover" />
+        <summary className="flex cursor-pointer list-none flex-col items-center gap-3 bg-foreground px-6 py-6 text-center text-background transition-opacity hover:opacity-95 [&::-webkit-details-marker]:hidden">
+          <span className="relative size-28 overflow-hidden rounded-full ring-4 ring-background/60">
+            <Image src={c.image} alt={c.name} fill sizes="112px" className="object-cover" />
           </span>
-          <span className="flex flex-1 flex-col">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.3em] opacity-80">
-              The {c.title}
-            </span>
-            <h3 id="commissioner-heading" className="font-display text-3xl font-bold uppercase leading-tight">
-              {c.name}
-            </h3>
-          </span>
+          <span className="font-display text-xs font-semibold uppercase tracking-[0.3em] opacity-80">The {c.title}</span>
+          <h3 id="commissioner-heading" className="font-display text-4xl font-bold uppercase leading-none">
+            {c.name}
+          </h3>
           <span className="rounded-sm border border-background/60 px-2 py-1 font-display text-xs font-bold uppercase tracking-widest">
             Neutral · All rulings final
           </span>
-          <svg
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className="size-5 shrink-0 transition-transform group-open:rotate-180"
-            aria-hidden="true"
-          >
-            <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <span className="flex items-center gap-1 font-display text-xs font-semibold uppercase tracking-widest opacity-80">
+            Scouting report
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="size-4 transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            >
+              <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
         </summary>
 
         <div className="flex flex-col gap-4 px-6 py-5">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {(
-              [
-                ['Key strengths', c.strengths],
-                ['Weaknesses', c.weaknesses],
-              ] as const
-            ).map(([label, items]) => (
-              <div key={label} className="flex flex-col gap-2">
-                <h4 className="font-display text-sm font-semibold uppercase tracking-widest text-foreground">{label}</h4>
-                <ul className="flex flex-col gap-2 text-sm leading-relaxed text-pretty text-muted-foreground">
-                  {items.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-foreground" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {(
+            [
+              ['Key strengths', c.strengths],
+              ['Weaknesses', c.weaknesses],
+            ] as const
+          ).map(([label, items]) => (
+            <div key={label} className="flex flex-col gap-2">
+              <h4 className="font-display text-sm font-semibold uppercase tracking-widest text-foreground">{label}</h4>
+              <ul className="flex flex-col gap-2 text-sm leading-relaxed text-pretty text-muted-foreground">
+                {items.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-foreground" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <p className="border-t border-border pt-3 text-sm">
             <span className="font-display text-sm font-semibold uppercase tracking-widest text-foreground">Pro comp </span>
             <span className="font-semibold">{c.proComp}</span>
