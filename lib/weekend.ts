@@ -81,7 +81,7 @@ export const teams: Team[] = [
     id: 'elite',
     name: 'Hair Force One',
     tone: 'accent',
-    logos: [{ src: '/images/logos/hair-force-one-face.png', alt: 'Hair Force One logo' }],
+    logos: [{ src: '/images/logos/hair-force-one-face-2.png', alt: 'Hair Force One logo' }],
     players: [
       {
         slug: 'johnny-boynton',

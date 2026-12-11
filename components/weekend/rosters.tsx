@@ -52,7 +52,7 @@ function TeamRoster({ team }: { team: Team }) {
     >
       <header className={`flex min-h-24 items-center justify-between gap-4 px-6 py-4 ${bar}`}>
         <div className="flex flex-wrap items-center gap-3">
-          <TeamLogos team={team} height={32} />
+          <TeamLogos team={team} height={48} />
           <h3 id={`${team.id}-heading`} className="font-display text-2xl font-bold uppercase tracking-wider">
             {team.name}
           </h3>

@@ -3,13 +3,14 @@ import type { Team } from '@/lib/weekend'
 
 /** Team crest(s) on a chip that keeps every logo legible on any background. */
 export function TeamLogos({ team, height = 40 }: { team: Team; height?: number }) {
-  const dark = team.id === 'legends' // the Bald Eagles mark is light, so it sits on green
   const h = Math.round(height * 1.5)
+  const chip =
+    team.tone === 'accent'
+      ? 'bg-accent ring-2 ring-accent-foreground/40'
+      : 'bg-primary ring-2 ring-primary-foreground/40'
   return (
     <span
-      className={`inline-flex items-center gap-3 rounded-md px-3 py-1.5 ${
-        dark ? 'bg-primary ring-1 ring-primary-foreground/30' : 'bg-white ring-1 ring-border'
-      }`}
+      className={`inline-flex items-center gap-3 rounded-full p-1.5 ${chip}`}
     >
       {team.logos.map((logo) => (
         <Image
@@ -20,7 +21,7 @@ export function TeamLogos({ team, height = 40 }: { team: Team; height?: number }
           height={h}
           style={{ height: h, width: 'auto' }}
           unoptimized
-          className="object-contain"
+          className="rounded-full object-cover"
         />
       ))}
     </span>

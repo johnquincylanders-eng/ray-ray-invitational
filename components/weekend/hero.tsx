@@ -138,7 +138,7 @@ function TeamPanel({ team, points }: { team: Team; points: number }) {
     <div className="flex flex-col">
       <div className={`h-2 ${bar}`} aria-hidden="true" />
       <div className="flex flex-col items-center gap-2 px-3 py-5 text-center sm:py-6">
-        <TeamLogos team={team} height={36} />
+        <TeamLogos team={team} height={56} />
         <span className={`font-display text-base font-bold uppercase leading-tight tracking-wider text-balance sm:text-2xl ${text}`}>
           {team.name}
         </span>
