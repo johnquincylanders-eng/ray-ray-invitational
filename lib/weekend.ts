@@ -183,7 +183,7 @@ export const scouting: Record<string, Scouting> = {
       "Loves wearing Speedos",
       "Plays public golf (eww)"
     ],
-    "proComp": "Rickie Fowler",
+    "proComp": "Xander Schauffele",
     "turtle": ""
   },
   "shane-gilroy": {
@@ -293,8 +293,8 @@ export const days: Day[] = [
         title: 'Fourball',
         detail: 'Two matches. Same format, new pairings.',
         matches: [
-          { tee: '8:00 AM', legends: 'Phil & Benny', elite: 'DG & Johnny', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['dylan-green', 'johnny-boynton'], preview: '' },
-          { tee: '8:10 AM', legends: 'Balshi & John', elite: 'Shane & K Ros', legendsIds: ['andrew-balshi', 'john-landers'], eliteIds: ['shane-gilroy', 'kyle-roslyn'], preview: '' },
+          { tee: '8:00 AM', legends: 'Phil & Benny', elite: 'DG & K Ros', legendsIds: ['phil-heyneker', 'ben-green'], eliteIds: ['dylan-green', 'kyle-roslyn'], preview: '' },
+          { tee: '8:10 AM', legends: 'Balshi & John', elite: 'Shane & Johnny', legendsIds: ['andrew-balshi', 'john-landers'], eliteIds: ['shane-gilroy', 'johnny-boynton'], preview: '' },
         ],
         points: 2,
       },
@@ -304,8 +304,8 @@ export const days: Day[] = [
         title: '2-Man Scramble',
         detail: 'Two matches. Both hit, pick the best, play from there.',
         matches: [
-          { tee: '1:30 PM', legends: 'Benny & John', elite: 'DG & K Ros', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['dylan-green', 'kyle-roslyn'], preview: '' },
-          { tee: '1:40 PM', legends: 'Phil & Balshi', elite: 'Johnny & Shane', legendsIds: ['phil-heyneker', 'andrew-balshi'], eliteIds: ['johnny-boynton', 'shane-gilroy'], preview: '' },
+          { tee: '1:30 PM', legends: 'Phil & Balshi', elite: 'Shane & K Ros', legendsIds: ['phil-heyneker', 'andrew-balshi'], eliteIds: ['shane-gilroy', 'kyle-roslyn'], preview: '' },
+          { tee: '1:40 PM', legends: 'Benny & John', elite: 'DG & Johnny', legendsIds: ['ben-green', 'john-landers'], eliteIds: ['dylan-green', 'johnny-boynton'], preview: '' },
         ],
         points: 2,
       },

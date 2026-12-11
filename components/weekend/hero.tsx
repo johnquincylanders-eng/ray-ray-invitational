@@ -48,14 +48,14 @@ export function Hero({ results }: { results: Results }) {
       </nav>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 pt-8 pb-12 md:pt-16 md:pb-16">
-        <div className="rise flex flex-col gap-6">
+        <div className="rise flex flex-col items-center gap-6 text-center">
           <p className="font-display text-base font-semibold uppercase tracking-[0.3em] text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
             A 40th birthday golf weekend
           </p>
           <h1 className="font-display text-6xl leading-none font-bold uppercase text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-7xl md:text-8xl">
             The Ray Ray Cup
           </h1>
-          <p className="max-w-xl text-lg leading-relaxed text-pretty text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
+          <p className="mx-auto max-w-xl text-lg leading-relaxed text-pretty text-primary-foreground drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
             Eight players. Two teams. Three days of grinding. Welcome to The Ray Ray Cup.
             April 23–25, 2027.
           </p>
@@ -74,7 +74,7 @@ function Scoreboard({ results }: { results: Results }) {
   return (
     <section
       aria-label="Scoreboard"
-      className="rise overflow-hidden rounded-lg border border-primary-foreground/20 bg-card text-card-foreground shadow-2xl"
+      className="rise mx-auto w-full max-w-4xl overflow-hidden rounded-lg border border-primary-foreground/20 bg-card text-card-foreground shadow-2xl"
       style={{ animationDelay: '150ms' }}
     >
       <div className="grid grid-cols-[1fr_auto_1fr] items-stretch">
